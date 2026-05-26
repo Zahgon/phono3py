@@ -93,46 +93,20 @@ class FDFC3Solver:
             Force constants with order as key.
 
         """
-        return {2: self._fc2, 3: self._fc3}
+        pass
 
-    def _run(
-        self,
-        supercell: PhonopyAtoms,
-        primitive: Primitive,
-        symmetry: Symmetry,
-        dataset: Fc3Type1DisplacementDataset,
-        is_compact_fc: bool,
-        log_level: int,
-        lang: Literal["C", "Rust"],
-    ) -> tuple[NDArray[np.double], NDArray[np.double]]:
-        return get_fc3(
-            supercell,
-            primitive,
-            dataset,
-            symmetry,
-            is_compact_fc=is_compact_fc,
-            verbose=log_level > 0,
-            lang=lang,
-        )
 
 
 class FC3Solver(FCSolver):
     """Force constants solver for fc3."""
 
-    def _set_traditional_solver(
-        self, solver_class: type | None = FDFC3Solver
-    ) -> FDFCSolver:
-        return super()._set_traditional_solver(solver_class=solver_class)
 
-    def _set_symfc_solver(self, order: int = 3) -> SymfcFCSolver:
-        return super()._set_symfc_solver(order=order)
 
     def _get_displacements_and_forces(
         self,
     ) -> tuple[NDArray[np.double], NDArray[np.double] | None]:
         """Return displacements and forces for fc3."""
-        assert self._dataset is not None
-        return get_displacements_and_forces_fc3(self._dataset)  # type: ignore[arg-type]
+        pass
 
 
 def extract_fc2_fc3_calculators(

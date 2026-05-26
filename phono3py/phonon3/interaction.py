@@ -280,7 +280,7 @@ class Interaction:
             dtype='double', order='C'
 
         """
-        return self._interaction_strength
+        pass
 
     @property
     def mesh_numbers(self) -> NDArray[np.int64]:
@@ -292,37 +292,37 @@ class Interaction:
            shape=(3, ), dtype='int64'
 
         """
-        return self._bz_grid.D_diag
+        pass
 
     @property
     def is_mesh_symmetry(self) -> bool:
         """Whether symmetry of grid is utilized or not."""
-        return self._is_mesh_symmetry
+        pass
 
     @property
     def fc3(self) -> NDArray[np.double]:
         """Return fc3."""
-        return self._fc3
+        pass
 
     @property
     def fc3_nonzero_indices(self) -> NDArray[np.byte]:
         """Return fc3_nonzero_indices."""
-        return self._fc3_nonzero_indices
+        pass
 
     @property
     def dynamical_matrix(self) -> DynamicalMatrix | None:
         """Return DynamicalMatrix class instance."""
-        return self._dm
+        pass
 
     @property
     def primitive(self) -> Primitive:
         """Return Primitive class instance."""
-        return self._primitive
+        pass
 
     @property
     def primitive_symmetry(self) -> Symmetry:
         """Return Symmetry class instance of primitive cell."""
-        return self._primitive_symmetry
+        pass
 
     @property
     def phonon_all_done(self) -> bool:
@@ -334,7 +334,7 @@ class Interaction:
         (self._phonon_done == 0).any().
 
         """
-        return self._phonon_all_done
+        pass
 
     def get_triplets_at_q(
         self,
@@ -362,7 +362,7 @@ class Interaction:
     @property
     def bz_grid(self) -> BZGrid:
         """Return BZGrid class instance."""
-        return self._bz_grid
+        pass
 
     @property
     def band_indices(self) -> NDArray[np.int64]:
@@ -374,12 +374,12 @@ class Interaction:
             shape=(num_specified_bands, ), dtype='int64'
 
         """
-        return self._band_indices
+        pass
 
     @property
     def nac_params(self) -> dict | None:
         """Return NAC params."""
-        return self._nac_params
+        pass
 
     @property
     def nac_q_direction(self) -> NDArray[np.double] | None:
@@ -393,17 +393,8 @@ class Interaction:
         Default value is None, which means this feature is not used.
 
         """
-        return self._nac_q_direction
+        pass
 
-    @nac_q_direction.setter
-    def nac_q_direction(
-        self, nac_q_direction: Sequence[float] | NDArray[np.double] | None
-    ) -> None:
-        self._nac_q_direction = (
-            np.array(nac_q_direction, dtype="double")
-            if nac_q_direction is not None
-            else None
-        )
 
     @property
     def zero_value_positions(self) -> NDArray[np.byte] | None:
@@ -414,7 +405,7 @@ class Interaction:
         shape is same as that of interaction_strength, dtype='byte', order='C'
 
         """
-        return self._g_zero
+        pass
 
     def get_phonons(
         self,
@@ -443,27 +434,27 @@ class Interaction:
     @property
     def frequency_factor_to_THz(self) -> float:
         """Return phonon frequency conversion factor to THz."""
-        return self._frequency_factor_to_THz
+        pass
 
     @property
     def lapack_zheev_uplo(self) -> Literal["L", "U"]:
         """Return U or L for lapack zheev solver."""
-        return self._lapack_zheev_uplo
+        pass
 
     @property
     def cutoff_frequency(self) -> float:
         """Return cutoff phonon frequency to judge imaginary phonon."""
-        return self._cutoff_frequency
+        pass
 
     @property
     def openmp_per_triplets(self) -> bool | None:
         """Return whether OpenMP distribution over triplets or bands."""
-        return self._openmp_per_triplets
+        pass
 
     @property
     def symmetrize_fc3q(self) -> bool:
         """Return boolean of symmetrize_fc3q."""
-        return self._symmetrize_fc3q
+        pass
 
     @property
     def make_r0_average(self) -> bool:
@@ -475,7 +466,7 @@ class Interaction:
         and averaged.
 
         """
-        return self._make_r0_average
+        pass
 
     @property
     def all_shortest(self) -> NDArray[np.byte]:
@@ -492,7 +483,7 @@ class Interaction:
         is set.
 
         """
-        return self._all_shortest
+        pass
 
     @property
     def averaged_interaction(self) -> NDArray[np.double]:
@@ -501,27 +492,17 @@ class Interaction:
         See Eq.(21) of PRB 91, 094306 (2015)
 
         """
-        if self._interaction_strength is None or self._weights_at_q is None:
-            raise RuntimeError(
-                "Interaction strength and weights at q are not set. "
-                "Run Interaction.run() first."
-            )
-
-        # v[triplet, band0, band, band]
-        v = self._interaction_strength
-        w = self._weights_at_q
-        v_sum = np.dot(w, v.sum(axis=2).sum(axis=2))
-        return v_sum / np.prod(v.shape[2:])
+        pass
 
     @property
     def unit_conversion_factor(self) -> float:
         """Return unit conversion factor."""
-        return self._unit_conversion
+        pass
 
     @property
     def constant_averaged_interaction(self) -> float | None:
         """Return constant averaged interaction."""
-        return self._constant_averaged_interaction
+        pass
 
     def set_interaction_strength(
         self,
@@ -911,38 +892,8 @@ class Interaction:
         So this may not work as expected.
 
         """
-        self._interaction_strength = None
-        self._g_zero = None
+        pass
 
-    def _set_fc3(
-        self,
-        fc3: NDArray[np.double],
-        fc3_nonzero_indices: NDArray[np.byte] | None = None,
-    ) -> None:
-        if (
-            isinstance(fc3, np.ndarray)
-            and fc3.dtype == np.dtype("double")
-            and fc3.flags.aligned
-            and fc3.flags.owndata
-            and fc3.flags.c_contiguous
-            and self._frequency_scale_factor is None
-        ):
-            self._fc3 = fc3
-        elif self._frequency_scale_factor is None:
-            self._fc3 = np.array(fc3, dtype="double", order="C")
-        else:
-            self._fc3 = np.array(
-                fc3 * self._frequency_scale_factor**2, dtype="double", order="C"
-            )
-
-        if fc3_nonzero_indices is None:
-            self._fc3_nonzero_indices = np.ones(
-                self._fc3.shape[:3], dtype="byte", order="C"
-            )
-        else:
-            self._fc3_nonzero_indices = np.asarray(
-                fc3_nonzero_indices, dtype="byte", order="C"
-            )
 
     def _run_c(self, g_zero: NDArray[np.byte] | None) -> None:
         import phono3py._phono3py as phono3c  # type: ignore
@@ -1138,34 +1089,7 @@ class Interaction:
         perms.shape = (n_pure_trans, n_satom)
 
         """
-        svecs = self._svecs
-        multi = self._multi
-        n_satom, n_patom, _ = multi.shape
-        perms = self._primitive.atomic_permutations
-        s2pp_map = [self._primitive.p2p_map[i] for i in self._s2p]
-        lattice = self._primitive.cell
-
-        for i_patom, j_atom in np.ndindex((n_patom, n_satom)):
-            if multi[j_atom, i_patom, 0] > 1:
-                continue
-            j_patom = s2pp_map[j_atom]
-            i_perm = np.where(perms[:, j_atom] == self._p2s[j_patom])[0]
-            assert len(i_perm) == 1
-            for k_atom in range(n_satom):
-                if multi[k_atom, i_patom, 0] > 1:
-                    continue
-                k_atom_mapped = perms[i_perm[0], k_atom]
-                if multi[k_atom_mapped, j_patom, 0] > 1:
-                    continue
-                vec_jk = (
-                    svecs[multi[k_atom, i_patom, 1]] - svecs[multi[j_atom, i_patom, 1]]
-                )
-                d_jk = np.linalg.norm(vec_jk @ lattice)
-                d_jk_mapped = np.linalg.norm(
-                    svecs[multi[k_atom_mapped, j_patom, 1]] @ lattice
-                )
-                if abs(d_jk_mapped - d_jk) < self._symprec:
-                    self._all_shortest[i_patom, j_atom, k_atom] = 1
+        pass
 
 
 def all_bands_exist(interaction: Interaction) -> bool:

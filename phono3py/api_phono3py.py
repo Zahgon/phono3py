@@ -386,14 +386,12 @@ class Phono3py:
     @property
     def version(self) -> str:
         """Return phono3py release version number."""
-        from phono3py import __version__
-
-        return __version__
+        pass
 
     @property
     def calculator(self) -> str | None:
         """Return calculator name such as ``'vasp'``, ``'qe'``, etc."""
-        return self._calculator
+        pass
 
     @property
     def lang(self) -> Literal["C", "Rust"]:
@@ -403,7 +401,7 @@ class Phono3py:
         experimental phonors backend.
 
         """
-        return self._lang
+        pass
 
     @property
     def fc3(self) -> NDArray[np.double] | None:
@@ -415,11 +413,8 @@ class Phono3py:
         ``dtype='double'``, ``order='C'``.
 
         """
-        return self._fc3
+        pass
 
-    @fc3.setter
-    def fc3(self, fc3: NDArray[np.double] | None) -> None:
-        self._fc3 = fc3
 
     @property
     def fc3_nonzero_indices(self) -> NDArray[np.byte] | None:
@@ -432,11 +427,8 @@ class Phono3py:
         :attr:`fc3`. ``dtype='byte'``, ``order='C'``.
 
         """
-        return self._fc3_nonzero_indices
+        pass
 
-    @fc3_nonzero_indices.setter
-    def fc3_nonzero_indices(self, fc3_nonzero_indices: NDArray[np.byte] | None) -> None:
-        self._fc3_nonzero_indices = fc3_nonzero_indices
 
     @property
     def fc3_cutoff(self) -> float | None:
@@ -446,7 +438,7 @@ class Phono3py:
         was specified; ``None`` otherwise.
 
         """
-        return self._fc3_cutoff
+        pass
 
     @property
     def fc2(self) -> NDArray[np.double] | None:
@@ -457,11 +449,8 @@ class Phono3py:
         and the primitive cell. ``dtype='double'``, ``order='C'``.
 
         """
-        return self._fc2
+        pass
 
-    @fc2.setter
-    def fc2(self, fc2: NDArray[np.double] | None) -> None:
-        self._fc2 = fc2
 
     @property
     def fc2_cutoff(self) -> float | None:
@@ -471,12 +460,12 @@ class Phono3py:
         was specified; ``None`` otherwise.
 
         """
-        return self._fc2_cutoff
+        pass
 
     @property
     def force_constants(self) -> NDArray[np.double] | None:
         """Return fc2. Phonopy-compatible alias for :attr:`fc2`."""
-        return self.fc2
+        pass
 
     @property
     def sigmas(self) -> list[float | None]:
@@ -488,25 +477,8 @@ class Phono3py:
         tetrahedron method instead of Gaussian smearing.
 
         """
-        return self._sigmas
+        pass
 
-    @sigmas.setter
-    def sigmas(self, sigmas: Sequence[float | None] | float | int | None) -> None:
-        if sigmas is None:
-            self._sigmas = [
-                None,
-            ]
-        elif isinstance(sigmas, float) or isinstance(sigmas, int):
-            self._sigmas = [
-                float(sigmas),
-            ]
-        else:
-            self._sigmas = []
-            for s in sigmas:
-                if isinstance(s, float) or isinstance(s, int):
-                    self._sigmas.append(float(s))
-                elif s is None:
-                    self._sigmas.append(None)
 
     @property
     def sigma_cutoff(self) -> float | None:
@@ -517,11 +489,8 @@ class Phono3py:
         truncation.
 
         """
-        return self._sigma_cutoff
+        pass
 
-    @sigma_cutoff.setter
-    def sigma_cutoff(self, sigma_cutoff: float | None) -> None:
-        self._sigma_cutoff = sigma_cutoff
 
     @property
     def nac_params(self) -> dict[str, Any] | None:
@@ -542,41 +511,33 @@ class Phono3py:
         be supplied (not just the symmetrically independent ones).
 
         """
-        return self._nac_params
+        pass
 
-    @nac_params.setter
-    def nac_params(self, nac_params: dict[str, Any] | None) -> None:
-        self._nac_params = nac_params
-        if self._interaction is not None:
-            self._init_dynamical_matrix()
 
     @property
     def dynamical_matrix(self) -> DynamicalMatrix | None:
         """Return the ``DynamicalMatrix`` instance (not the matrix itself)."""
-        if self._interaction is None:
-            return None
-        else:
-            return self._interaction.dynamical_matrix
+        pass
 
     @property
     def primitive(self) -> Primitive:
         """Return primitive cell."""
-        return self._primitive
+        pass
 
     @property
     def unitcell(self) -> PhonopyAtoms:
         """Return input unit cell."""
-        return self._unitcell
+        pass
 
     @property
     def supercell(self) -> Supercell:
         """Return supercell for fc3."""
-        return self._supercell
+        pass
 
     @property
     def phonon_supercell(self) -> Supercell:
         """Return supercell for fc2."""
-        return self._phonon_supercell
+        pass
 
     @property
     def phonon_primitive(self) -> Primitive:
@@ -587,22 +548,22 @@ class Phono3py:
         be numerically identical bit-for-bit.
 
         """
-        return self._phonon_primitive
+        pass
 
     @property
     def symmetry(self) -> Symmetry:
         """Return symmetry of the supercell."""
-        return self._symmetry
+        pass
 
     @property
     def primitive_symmetry(self) -> Symmetry:
         """Return symmetry of the primitive cell."""
-        return self._primitive_symmetry
+        pass
 
     @property
     def phonon_supercell_symmetry(self) -> Symmetry:
         """Return symmetry of the fc2 supercell (``phonon_supercell``)."""
-        return self._phonon_supercell_symmetry
+        pass
 
     @property
     def supercell_matrix(self) -> NDArray[np.int64]:
@@ -611,7 +572,7 @@ class Phono3py:
         ``shape=(3, 3)``, ``dtype='int64'``, ``order='C'``.
 
         """
-        return self._supercell_matrix
+        pass
 
     @property
     def phonon_supercell_matrix(self) -> NDArray[np.int64] | None:
@@ -621,7 +582,7 @@ class Phono3py:
         the same supercell as fc3 is used.
 
         """
-        return self._phonon_supercell_matrix
+        pass
 
     @property
     def primitive_matrix(self) -> NDArray[np.double] | None:
@@ -630,7 +591,7 @@ class Phono3py:
         ``shape=(3, 3)``, ``dtype='double'``, ``order='C'``.
 
         """
-        return self._primitive_matrix
+        pass
 
     @property
     def unit_conversion_factor(self) -> float:
@@ -643,7 +604,7 @@ class Phono3py:
         the VASP default).
 
         """
-        return self._frequency_factor_to_THz
+        pass
 
     @property
     def dataset(self) -> Fc3DisplacementDataset | None:
@@ -692,26 +653,8 @@ class Phono3py:
         gives duplicated supercell ids as pairs.
 
         """
-        return self._dataset
+        pass
 
-    @dataset.setter
-    def dataset(self, dataset: Fc3DisplacementDataset | None) -> None:
-        if dataset is None:
-            self._dataset = None
-        elif "first_atoms" in dataset:
-            self._dataset = copy.deepcopy(dataset)
-        elif "displacements" in dataset:
-            self._dataset = {}  # type: ignore[assignment]
-            self.displacements = dataset["displacements"]
-            if "forces" in dataset:
-                self.forces = dataset["forces"]
-            if "supercell_energies" in dataset:
-                self.supercell_energies = dataset["supercell_energies"]
-        else:
-            raise RuntimeError("Data format of dataset is wrong.")
-
-        self._supercells_with_displacements = None
-        self._phonon_supercells_with_displacements = None
 
     @property
     def phonon_dataset(self) -> DisplacementDataset | None:
@@ -746,25 +689,8 @@ class Phono3py:
         ``(supercells, atoms in supercell, 3)``.
 
         """
-        return self._phonon_dataset
+        pass
 
-    @phonon_dataset.setter
-    def phonon_dataset(self, dataset: DisplacementDataset | None) -> None:
-        if dataset is None:
-            self._phonon_dataset = None
-        elif "first_atoms" in dataset:
-            self._phonon_dataset = copy.deepcopy(dataset)
-        elif "displacements" in dataset:
-            self._phonon_dataset = {}  # type: ignore[assignment]
-            self.phonon_displacements = dataset["displacements"]
-            if "forces" in dataset:
-                self.phonon_forces = dataset["forces"]
-            if "supercell_energies" in dataset:
-                self.phonon_supercell_energies = dataset["supercell_energies"]
-        else:
-            raise RuntimeError("Data format of dataset is wrong.")
-
-        self._phonon_supercells_with_displacements = None
 
     @property
     def mlp_dataset(self) -> Type2DisplacementDataset | None:
@@ -775,12 +701,8 @@ class Phono3py:
         keys ``"displacements"``, ``"forces"``, and ``"supercell_energies"``.
 
         """
-        return self._mlp_dataset
+        pass
 
-    @mlp_dataset.setter
-    def mlp_dataset(self, mlp_dataset: Type2DisplacementDataset) -> None:
-        self._check_mlp_dataset(mlp_dataset)
-        self._mlp_dataset = mlp_dataset
 
     @property
     def phonon_mlp_dataset(self) -> Type2DisplacementDataset | None:
@@ -791,26 +713,19 @@ class Phono3py:
         keys ``"displacements"``, ``"forces"``, and ``"supercell_energies"``.
 
         """
-        return self._phonon_mlp_dataset
+        pass
 
-    @phonon_mlp_dataset.setter
-    def phonon_mlp_dataset(self, mlp_dataset: Type2DisplacementDataset) -> None:
-        self._check_mlp_dataset(mlp_dataset)
-        self._phonon_mlp_dataset = mlp_dataset
 
     @property
     def mlp(self) -> PhonopyMLP | None:
         """Setter and getter of the ``PhonopyMLP`` machine-learning potential."""
-        return self._mlp
+        pass
 
-    @mlp.setter
-    def mlp(self, mlp: PhonopyMLP) -> None:
-        self._mlp = mlp
 
     @property
     def phonon_mlp(self) -> PhonopyMLP | None:
         """Return the ``PhonopyMLP`` instance used to predict fc2 forces."""
-        return self._phonon_mlp
+        pass
 
     @property
     def band_indices(self) -> Sequence[NDArray[np.int64]]:
@@ -821,23 +736,9 @@ class Phono3py:
         is an ``NDArray[np.int64]``.
 
         """
-        return self._band_indices
+        pass
 
-    @band_indices.setter
-    def band_indices(
-        self, band_indices: Sequence[Sequence[int]] | NDArray[np.int64] | None
-    ) -> None:
-        self._set_band_indices(band_indices=band_indices)
 
-    def _set_band_indices(
-        self, band_indices: Sequence[Sequence[int]] | NDArray[np.int64] | None = None
-    ) -> None:
-        if band_indices is None:
-            num_band = len(self._primitive) * 3
-            self._band_indices = [np.arange(num_band, dtype="int64")]
-        else:
-            self._band_indices = [np.array(bi, dtype="int64") for bi in band_indices]
-        self._band_indices_flatten = np.hstack(self._band_indices, dtype="int64")
 
     @property
     def masses(self) -> NDArray[np.double]:
@@ -849,24 +750,8 @@ class Phono3py:
         consistent.
 
         """
-        return self._primitive.masses
+        pass
 
-    @masses.setter
-    def masses(self, masses: Sequence[float] | NDArray[np.double] | None) -> None:
-        if masses is None:
-            return
-        p_masses = np.array(masses)
-        self._primitive.masses = p_masses
-        p2p_map = self._primitive.p2p_map
-        s_masses = p_masses[[p2p_map[x] for x in self._primitive.s2p_map]]
-        self._supercell.masses = s_masses
-        u2s_map = self._supercell.u2s_map
-        u_masses = s_masses[u2s_map]
-        self._unitcell.masses = u_masses
-        self._phonon_primitive.masses = p_masses
-        p2p_map = self._phonon_primitive.p2p_map
-        s_masses = p_masses[[p2p_map[x] for x in self._phonon_primitive.s2p_map]]
-        self._phonon_supercell.masses = s_masses
 
     @property
     def supercells_with_displacements(self) -> list[PhonopyAtoms | None]:
@@ -877,12 +762,7 @@ class Phono3py:
         outside the cutoff distance appear as ``None``.
 
         """
-        if self._dataset is None:
-            raise RuntimeError("Displacement dataset is not set.")
-        if self._supercells_with_displacements is None:
-            self._build_supercells_with_displacements()
-        assert self._supercells_with_displacements is not None
-        return self._supercells_with_displacements
+        pass
 
     @property
     def phonon_supercells_with_displacements(self) -> list[PhonopyAtoms]:
@@ -892,19 +772,7 @@ class Phono3py:
         :meth:`generate_displacements` or :meth:`generate_fc2_displacements`.
 
         """
-        if self._phonon_supercell_matrix is None:
-            raise RuntimeError(
-                "Phono3py instance is not created with phonon supercell matrix."
-            )
-        if self._phonon_supercells_with_displacements is None:
-            if self._phonon_dataset is None:
-                raise RuntimeError("Phonon displacement dataset is not set.")
-            self._phonon_supercells_with_displacements = (
-                self._build_phonon_supercells_with_displacements(
-                    self._phonon_supercell, self._phonon_dataset
-                )
-            )
-        return self._phonon_supercells_with_displacements
+        pass
 
     @property
     def mesh_numbers(self) -> NDArray[np.int64] | None:
@@ -917,20 +785,8 @@ class Phono3py:
         ``(3, 3)`` integer matrix; see :ref:`phono3py_api` for details.
 
         """
-        if self._bz_grid is None:
-            return None
-        else:
-            return self._bz_grid.D_diag
+        pass
 
-    @mesh_numbers.setter
-    def mesh_numbers(
-        self,
-        mesh_numbers: float
-        | NDArray[np.int64]
-        | Sequence[int]
-        | Sequence[Sequence[int]],
-    ) -> None:
-        self._set_mesh_numbers(mesh_numbers)
 
     @property
     def thermal_conductivity(
@@ -945,7 +801,7 @@ class Phono3py:
         (``is_LBTE=True``), or ``None`` before the calculation has run.
 
         """
-        return self._thermal_conductivity
+        pass
 
     @property
     def displacements(self) -> NDArray[np.double]:
@@ -962,52 +818,8 @@ class Phono3py:
         the existing dataset is type-1.
 
         """
-        dataset = self._dataset
+        pass
 
-        if dataset is None:
-            raise RuntimeError("displacement dataset is not set.")
-
-        if "first_atoms" in dataset:
-            num_scells = len(dataset["first_atoms"])  # type: ignore[typeddict-item]
-            for disp1 in dataset["first_atoms"]:  # type: ignore[typeddict-item]
-                num_scells += len(disp1["second_atoms"])
-            displacements = np.zeros(
-                (num_scells, len(self._supercell), 3),
-                dtype="double",
-                order="C",
-            )
-            i = 0
-            for disp1 in dataset["first_atoms"]:  # type: ignore[typeddict-item]
-                displacements[i, disp1["number"]] = disp1["displacement"]
-                i += 1
-            for disp1 in dataset["first_atoms"]:  # type: ignore[typeddict-item]
-                for disp2 in disp1["second_atoms"]:
-                    displacements[i, disp2["number"]] = disp2["displacement"]
-                    i += 1
-        elif "displacements" in dataset:
-            displacements = dataset["displacements"]
-        else:
-            raise RuntimeError("displacement dataset has wrong format.")
-
-        return displacements
-
-    @displacements.setter
-    def displacements(
-        self,
-        displacements: Sequence[Sequence[Sequence[float]]]
-        | Sequence[NDArray[np.double]]
-        | NDArray[np.double],
-    ) -> None:
-        disps = np.array(displacements, dtype="double", order="C")
-        natom = len(self._supercell)
-        if disps.ndim != 3 or disps.shape[1:] != (natom, 3):
-            raise RuntimeError("Array shape of displacements is incorrect.")
-        if self._dataset is None:
-            self._dataset = {}  # type: ignore[assignment]
-        elif "first_atoms" in self._dataset:
-            raise RuntimeError("Displacements are incompatible with dataset.")
-        self._dataset["displacements"] = disps  # type: ignore[typeddict-unknown-key, index]
-        self._supercells_with_displacements = None
 
     @property
     def forces(self) -> NDArray[np.double] | None:
@@ -1021,16 +833,8 @@ class Phono3py:
         array-like with the same shape.
 
         """
-        return self._get_forces_energies(target="forces")
+        pass
 
-    @forces.setter
-    def forces(
-        self,
-        values: NDArray[np.double]
-        | Sequence[NDArray[np.double]]
-        | Sequence[Sequence[Sequence[float]]],
-    ) -> None:
-        self._set_forces_energies(values, target="forces")
 
     @property
     def supercell_energies(self) -> NDArray[np.double] | None:
@@ -1043,11 +847,8 @@ class Phono3py:
         array-like with the same shape.
 
         """
-        return self._get_forces_energies(target="supercell_energies")
+        pass
 
-    @supercell_energies.setter
-    def supercell_energies(self, values: Sequence[float] | NDArray[np.double]) -> None:
-        self._set_forces_energies(values, target="supercell_energies")
 
     @property
     def phonon_displacements(self) -> NDArray[np.double]:
@@ -1066,42 +867,8 @@ class Phono3py:
         :attr:`phonon_supercell_matrix` is not set.
 
         """
-        if self._phonon_dataset is None:
-            raise RuntimeError("phonon_dataset is not set.")
-        if "first_atoms" in self._phonon_dataset:
-            num_scells = len(self._phonon_dataset["first_atoms"])
-            natom = len(self._phonon_supercell)
-            displacements = np.zeros((num_scells, natom, 3), dtype="double", order="C")
-            for i, disp1 in enumerate(self._phonon_dataset["first_atoms"]):
-                displacements[i, disp1["number"]] = disp1["displacement"]
-        elif (
-            "forces" in self._phonon_dataset or "displacements" in self._phonon_dataset
-        ):
-            displacements = self._phonon_dataset["displacements"]
-        else:
-            raise RuntimeError("displacement dataset has wrong format.")
+        pass
 
-        return displacements
-
-    @phonon_displacements.setter
-    def phonon_displacements(
-        self,
-        displacements: Sequence[Sequence[Sequence[float]]]
-        | Sequence[NDArray[np.double]]
-        | NDArray[np.double],
-    ) -> None:
-        if self._phonon_supercell_matrix is None:
-            raise RuntimeError("phonon_supercell_matrix is not set.")
-
-        disps = np.asarray(displacements, dtype="double", order="C")
-        natom = len(self._phonon_supercell)
-        if disps.ndim != 3 or disps.shape[1:] != (natom, 3):
-            raise RuntimeError("Array shape of displacements is incorrect.")
-        if self._phonon_dataset is not None and "first_atoms" in self._phonon_dataset:
-            raise RuntimeError("Displacements are incompatible with dataset.")
-
-        self._phonon_dataset = {"displacements": disps}
-        self._phonon_supercells_with_displacements = None
 
     @property
     def phonon_forces(self) -> NDArray[np.double] | None:
@@ -1115,16 +882,8 @@ class Phono3py:
         any array-like with the same shape.
 
         """
-        return self._get_phonon_forces_energies(target="forces")
+        pass
 
-    @phonon_forces.setter
-    def phonon_forces(
-        self,
-        values: NDArray[np.double]
-        | Sequence[NDArray[np.double]]
-        | Sequence[Sequence[Sequence[float]]],
-    ) -> None:
-        self._set_phonon_forces_energies(values, target="forces")
 
     @property
     def phonon_supercell_energies(self) -> NDArray[np.double] | None:
@@ -1137,13 +896,8 @@ class Phono3py:
         any array-like with the same shape.
 
         """
-        return self._get_phonon_forces_energies(target="supercell_energies")
+        pass
 
-    @phonon_supercell_energies.setter
-    def phonon_supercell_energies(
-        self, values: Sequence[float] | NDArray[np.double]
-    ) -> None:
-        self._set_phonon_forces_energies(values, target="supercell_energies")
 
     @property
     def phph_interaction(self) -> Interaction | None:
@@ -1153,7 +907,7 @@ class Phono3py:
         initialization.
 
         """
-        return self._interaction
+        pass
 
     @property
     def detailed_gammas(self) -> list[NDArray[np.double]] | None:
@@ -1166,9 +920,7 @@ class Phono3py:
         been called.
 
         """
-        if self._ise_params is None:
-            raise RuntimeError("Imaginary self energy parameters are not set.")
-        return self._ise_params.detailed_gammas
+        pass
 
     @property
     def grid(self) -> BZGrid | None:
@@ -1177,7 +929,7 @@ class Phono3py:
         ``None`` before :attr:`mesh_numbers` has been set.
 
         """
-        return self._bz_grid
+        pass
 
     def init_phph_interaction(
         self,
@@ -2734,28 +2486,15 @@ class Phono3py:
             is used for test. Default is 0.1.
 
         """
-        if self._mlp_dataset is None:
-            raise RuntimeError("MLP dataset is not set.")
-
-        self._mlp = PhonopyMLP(log_level=self._log_level)
-        self._mlp.develop(
-            self._mlp_dataset,  # type: ignore[arg-type]
-            self._supercell,
-            params=params,
-            test_size=test_size,
-        )
+        pass
 
     def save_mlp(self, filename: str | os.PathLike | None = None) -> None:
         """Save machine learning potential."""
-        if self._mlp is None:
-            raise RuntimeError("MLP is not developed yet.")
-
-        self._mlp.save(filename=filename)
+        pass
 
     def load_mlp(self, filename: str | os.PathLike | None = None) -> None:
         """Load machine learning potential."""
-        self._mlp = PhonopyMLP(log_level=self._log_level)
-        self._mlp.load(filename=filename)
+        pass
 
     def evaluate_mlp(self) -> None:
         """Evaluate machine learning potential.
@@ -2798,28 +2537,15 @@ class Phono3py:
             is used for test. Default is 0.1.
 
         """
-        if self._phonon_mlp_dataset is None:
-            raise RuntimeError("MLP dataset is not set.")
-
-        self._phonon_mlp = PhonopyMLP(log_level=self._log_level)
-        self._phonon_mlp.develop(
-            self._phonon_mlp_dataset,  # type: ignore[arg-type]
-            self._phonon_supercell,
-            params=params,
-            test_size=test_size,
-        )
+        pass
 
     def save_phonon_mlp(self, filename: str | os.PathLike | None = None) -> None:
         """Save machine learning potential."""
-        if self._phonon_mlp is None:
-            raise RuntimeError("MLP is not developed yet.")
-
-        self._phonon_mlp.save(filename=filename)
+        pass
 
     def load_phonon_mlp(self, filename: str | os.PathLike | None = None) -> None:
         """Load machine learning potential."""
-        self._phonon_mlp = PhonopyMLP(log_level=self._log_level)
-        self._phonon_mlp.load(filename=filename)
+        pass
 
     def evaluate_phonon_mlp(self) -> None:
         """Evaluate the machine learning potential.
@@ -2834,23 +2560,7 @@ class Phono3py:
         constants.
 
         """
-        if self._mlp is None:
-            raise RuntimeError("MLP is not developed yet.")
-        if self._phonon_mlp is None:
-            raise RuntimeError("Phonon MLP is not developed yet.")
-
-        if self.phonon_supercells_with_displacements is None:
-            raise RuntimeError(
-                "Displacements are not set. Run generate_fc2_displacements."
-            )
-
-        if self._phonon_mlp is None:
-            mlp = self._mlp
-        else:
-            mlp = self._phonon_mlp
-        energies, forces, _ = mlp.evaluate(self.phonon_supercells_with_displacements)
-        self.phonon_supercell_energies = energies
-        self.phonon_forces = forces
+        pass
 
     def to_phono3py_yaml(
         self, configuration: dict | None = None, settings: dict | None = None
@@ -2872,44 +2582,9 @@ class Phono3py:
     ###################
     # private methods #
     ###################
-    def _search_symmetry(self) -> None:
-        self._symmetry = Symmetry(
-            self._supercell,
-            symprec=self._symprec,
-            is_symmetry=self._is_symmetry,
-            lang=self._lang,
-        )
 
-    def _search_primitive_symmetry(self) -> None:
-        self._primitive_symmetry = Symmetry(
-            self._primitive,
-            self._symprec,
-            self._is_symmetry,
-            lang=self._lang,
-        )
-        if len(self._symmetry.pointgroup_operations) != len(
-            self._primitive_symmetry.pointgroup_operations
-        ):
-            print(
-                "Warning: point group symmetries of supercell and primitive"
-                "cell are different."
-            )
 
-    def _search_phonon_supercell_symmetry(self) -> None:
-        if self._phonon_supercell_matrix is None:
-            self._phonon_supercell_symmetry = self._symmetry
-        else:
-            self._phonon_supercell_symmetry = Symmetry(
-                self._phonon_supercell,
-                symprec=self._symprec,
-                is_symmetry=self._is_symmetry,
-                lang=self._lang,
-            )
 
-    def _build_supercell(self) -> None:
-        self._supercell = get_supercell(
-            self._unitcell, self._supercell_matrix, symprec=self._symprec
-        )
 
     def _build_primitive_cell(self) -> None:
         """Create primitive cell.
@@ -2922,9 +2597,7 @@ class Phono3py:
              (supercell_lattice * (supercell_matrix)^-1 * primitive_matrix)^T
 
         """
-        self._primitive = self._get_primitive_cell(
-            self._supercell, self._supercell_matrix, self._primitive_matrix
-        )
+        pass
 
     def _build_phonon_supercell(self) -> None:
         """Create phonon supercell for fc2.
@@ -2936,164 +2609,12 @@ class Phono3py:
           Different supercell size can be specified.
 
         """
-        if self._phonon_supercell_matrix is None:
-            self._phonon_supercell = self._supercell
-        else:
-            self._phonon_supercell = get_supercell(
-                self._unitcell, self._phonon_supercell_matrix, symprec=self._symprec
-            )
+        pass
 
-    def _build_phonon_primitive_cell(self) -> None:
-        if self._phonon_supercell_matrix is None:
-            self._phonon_primitive = self._primitive
-        else:
-            self._phonon_primitive = self._get_primitive_cell(
-                self._phonon_supercell,
-                self._phonon_supercell_matrix,
-                self._primitive_matrix,
-            )
-            if (
-                self._primitive is not None
-                and (self._primitive.numbers != self._phonon_primitive.numbers).any()
-            ):
-                print(" Primitive cells for fc2 and fc3 can be different.")
-                raise RuntimeError
 
-    def _build_phonon_supercells_with_displacements(
-        self, supercell: PhonopyAtoms, dataset: DisplacementDataset
-    ) -> list[PhonopyAtoms]:
-        supercells = []
-        positions = supercell.positions
-        magmoms = supercell.magnetic_moments
-        masses = supercell.masses
-        numbers = supercell.numbers
-        lattice = supercell.cell
 
-        if "displacements" in dataset:
-            for disp in dataset["displacements"]:
-                supercells.append(
-                    PhonopyAtoms(
-                        numbers=numbers,
-                        masses=masses,
-                        magnetic_moments=magmoms,
-                        positions=positions + disp,
-                        cell=lattice,
-                    )
-                )
-        else:
-            for disp1 in dataset["first_atoms"]:
-                disp_cart1 = disp1["displacement"]
-                positions = supercell.positions
-                positions[disp1["number"]] += disp_cart1
-                supercells.append(
-                    PhonopyAtoms(
-                        numbers=numbers,
-                        masses=masses,
-                        magnetic_moments=magmoms,
-                        positions=positions,
-                        cell=lattice,
-                    )
-                )
 
-        return supercells
 
-    def _build_supercells_with_displacements(self) -> None:
-        assert self._dataset is not None
-
-        magmoms = self._supercell.magnetic_moments
-        masses = self._supercell.masses
-        numbers = self._supercell.numbers
-        lattice = self._supercell.cell
-
-        # One displacement supercells
-        supercells = cast(
-            List[Optional[PhonopyAtoms]],  # For < python3.10
-            self._build_phonon_supercells_with_displacements(
-                self._supercell,
-                self._dataset,  # type: ignore[arg-type]
-            ),
-        )
-
-        # Two displacement supercells
-        if "first_atoms" in self._dataset:  # type: ignore[typeddict-item]
-            for disp1 in self._dataset["first_atoms"]:  # type: ignore[typeddict-item]
-                disp_cart1 = disp1["displacement"]
-                for disp2 in disp1["second_atoms"]:
-                    if "included" in disp2:
-                        included = disp2["included"]
-                    else:
-                        included = True
-                    if included:
-                        positions = self._supercell.positions
-                        positions[disp1["number"]] += disp_cart1
-                        positions[disp2["number"]] += disp2["displacement"]
-                        supercells.append(
-                            PhonopyAtoms(
-                                numbers=numbers,
-                                masses=masses,
-                                magnetic_moments=magmoms,
-                                positions=positions,
-                                cell=lattice,
-                            )
-                        )
-                    else:
-                        supercells.append(None)
-
-        self._supercells_with_displacements = supercells
-
-    def _get_primitive_cell(
-        self,
-        supercell: Supercell,
-        supercell_matrix: NDArray[np.int64],
-        primitive_matrix: NDArray[np.double] | None,
-    ) -> Primitive:
-        inv_supercell_matrix = np.linalg.inv(supercell_matrix)
-        if primitive_matrix is None:
-            t_mat = inv_supercell_matrix
-        else:
-            t_mat = np.dot(inv_supercell_matrix, primitive_matrix)
-
-        return get_primitive(
-            supercell, t_mat, self._symprec, store_dense_svecs=True, lang=self._lang
-        )
-
-    def _set_mesh_numbers(
-        self,
-        mesh: float | NDArray[np.int64] | Sequence[int] | Sequence[Sequence[int]],
-    ) -> None:
-        self._interaction = None
-
-        try:
-            self._bz_grid = BZGrid(
-                mesh,
-                lattice=self._primitive.cell,
-                symmetry_dataset=self._primitive_symmetry.dataset,
-                is_time_reversal=self._is_symmetry,
-                use_grg=self._use_grg,
-                force_SNF=False,
-                SNF_coordinates=self._SNF_coordinates,
-                store_dense_gp_map=True,
-                lang=self._lang,
-            )
-        except RuntimeError as e:
-            if "Grid symmetry is broken." in str(e) and isinstance(mesh, (float, int)):
-                self._bz_grid = BZGrid(
-                    mesh,
-                    lattice=self._primitive.cell,
-                    symmetry_dataset=self._primitive_symmetry.dataset,
-                    is_time_reversal=self._is_symmetry,
-                    use_grg=True,
-                    force_SNF=False,
-                    SNF_coordinates=self._SNF_coordinates,
-                    store_dense_gp_map=True,
-                    lang=self._lang,
-                )
-            else:
-                msg = (
-                    "Grid symmetry is broken. If grid symmetry is uncertain, "
-                    "try automatic mesh generation using a scalar value."
-                )
-                raise RuntimeError(msg) from e
 
     def _init_dynamical_matrix(self) -> None:
         if self._interaction is None:
@@ -3133,74 +2654,8 @@ class Phono3py:
         Return None if tagert data is not found rather than raising exception.
 
         """
-        if self._dataset is None:
-            return None
-        if not forces_in_dataset(self._dataset):  # type: ignore[arg-type]
-            return None
+        pass
 
-        if target in self._dataset:  # type: ignore[operator]  # type-2
-            return self._dataset[target]  # type: ignore[literal-required, typeddict-item]
-        elif "first_atoms" in self._dataset:  # type: ignore[typeddict-item]  # type-1
-            num_scells = len(self._dataset["first_atoms"])  # type: ignore[typeddict-item]
-            for disp1 in self._dataset["first_atoms"]:  # type: ignore[typeddict-item]
-                num_scells += len(disp1["second_atoms"])
-            if target == "forces":
-                values = np.zeros(
-                    (num_scells, len(self._supercell), 3),
-                    dtype="double",
-                    order="C",
-                )
-                type1_target = "forces"
-            elif target == "supercell_energies":
-                values = np.zeros(num_scells, dtype="double")  # type: ignore[assignment]
-                type1_target = "supercell_energy"
-            count = 0
-            for disp1 in self._dataset["first_atoms"]:  # type: ignore[typeddict-item]
-                values[count] = disp1[type1_target]  # type: ignore[literal-required]
-                count += 1
-            for disp1 in self._dataset["first_atoms"]:  # type: ignore[typeddict-item]
-                for disp2 in disp1["second_atoms"]:
-                    values[count] = disp2[type1_target]  # type: ignore[literal-required]
-                    count += 1
-            return values
-        return None
-
-    def _set_forces_energies(
-        self,
-        values: NDArray[np.double]
-        | Sequence[float]
-        | Sequence[NDArray[np.double]]
-        | Sequence[Sequence[Sequence[float]]],
-        target: Literal["forces", "supercell_energies"],
-    ) -> None:
-        if self._dataset is None:
-            raise RuntimeError("Dataset is not available.")
-
-        if "first_atoms" in self._dataset:  # type: ignore[typeddict-item]  # type-1
-            count = 0
-            for disp1 in self._dataset["first_atoms"]:  # type: ignore[typeddict-item]
-                if target == "forces":
-                    disp1[target] = np.array(values[count], dtype="double", order="C")
-                elif target == "supercell_energies":
-                    v = values[count]
-                    assert isinstance(v, (float, np.floating))
-                    disp1["supercell_energy"] = float(v)
-                count += 1
-            for disp1 in self._dataset["first_atoms"]:  # type: ignore[typeddict-item]
-                for disp2 in disp1["second_atoms"]:
-                    if target == "forces":
-                        disp2[target] = np.array(
-                            values[count], dtype="double", order="C"
-                        )
-                    elif target == "supercell_energies":
-                        v = values[count]
-                        assert isinstance(v, (float, np.floating))
-                        disp2["supercell_energy"] = float(v)
-                    count += 1
-        elif "displacements" in self._dataset or "forces" in self._dataset:  # type-2
-            self._dataset[target] = np.array(values, dtype="double", order="C")  # type: ignore[literal-required]
-        else:
-            raise RuntimeError("Set of FC3 displacements is not available.")
 
     def _get_phonon_forces_energies(
         self, target: Literal["forces", "supercell_energies"]
@@ -3210,60 +2665,8 @@ class Phono3py:
         Return None if tagert data is not found rather than raising exception.
 
         """
-        if self._phonon_dataset is None:
-            raise RuntimeError("Dataset for fc2 does not exist.")
+        pass
 
-        if "first_atoms" in self._phonon_dataset:  # type-1
-            values = []
-            for disp in self._phonon_dataset["first_atoms"]:
-                if target == "forces":
-                    if target in disp:
-                        values.append(disp[target])
-                elif target == "supercell_energies":
-                    if "supercell_energy" in disp:
-                        values.append(disp["supercell_energy"])
-            if values:
-                return np.array(values, dtype="double", order="C")
-        else:
-            if target in self._phonon_dataset:  # type-2
-                return self._phonon_dataset[target]  # type: ignore
-
-        return None
-
-    def _set_phonon_forces_energies(
-        self,
-        values: NDArray[np.double]
-        | Sequence[float]
-        | Sequence[NDArray[np.double]]
-        | Sequence[Sequence[Sequence[float]]],
-        target: Literal["forces", "supercell_energies"],
-    ) -> None:
-        if self._phonon_dataset is None:
-            raise RuntimeError("Dataset for fc2 does not exist.")
-
-        if "first_atoms" in self._phonon_dataset:
-            for disp, v in zip(
-                self._phonon_dataset["first_atoms"], values, strict=True
-            ):
-                if target == "forces":
-                    disp[target] = np.array(v, dtype="double", order="C")
-                elif target == "supercell_energies":
-                    assert isinstance(v, (float, np.floating))
-                    disp["supercell_energy"] = float(v)
-        elif "displacements" in self._phonon_dataset:
-            _values = np.array(values, dtype="double", order="C")
-            natom = len(self._phonon_supercell)
-            ndisps = len(self._phonon_dataset["displacements"])
-            if target == "forces" and (
-                _values.ndim != 3 or _values.shape != (ndisps, natom, 3)
-            ):
-                raise RuntimeError(f"Array shape of input {target} is incorrect.")
-            elif target == "supercell_energies":
-                if _values.ndim != 1 or _values.shape != (ndisps,):
-                    raise RuntimeError(f"Array shape of input {target} is incorrect.")
-            self._phonon_dataset[target] = _values
-        else:
-            raise RuntimeError("Set of FC2 displacements is not available.")
 
     def _generate_random_displacements(
         self,
@@ -3295,18 +2698,3 @@ class Phono3py:
             }
         return dataset
 
-    def _check_mlp_dataset(self, mlp_dataset: Type2DisplacementDataset) -> None:
-        if not isinstance(mlp_dataset, dict):
-            raise TypeError("mlp_dataset has to be a dictionary.")
-        if "displacements" not in mlp_dataset:
-            raise RuntimeError("Displacements have to be given.")
-        if "forces" not in mlp_dataset:
-            raise RuntimeError("Forces have to be given.")
-        if "supercell_energies" not in mlp_dataset:
-            raise RuntimeError("Supercell energies have to be given.")
-        if len(mlp_dataset["displacements"]) != len(mlp_dataset["forces"]):
-            raise RuntimeError("Length of displacements and forces are different.")
-        if len(mlp_dataset["displacements"]) != len(mlp_dataset["supercell_energies"]):
-            raise RuntimeError(
-                "Length of displacements and supercell_energies are different."
-            )

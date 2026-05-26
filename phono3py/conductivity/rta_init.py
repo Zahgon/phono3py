@@ -365,33 +365,6 @@ def _run_standard_rta(
             verbose=log_level > 0,
         )
 
-    def _on_grid_point(i: int) -> None:
-        if write_pp:
-            write_pp_interaction(
-                calc,
-                interaction,
-                i,
-                compression=compression,
-                filename=output_filename,
-            )
-        if write_gamma:
-            ConductivityRTAWriter.write_gamma(
-                calc,
-                interaction,
-                i,
-                compression=compression,
-                filename=output_filename,
-                verbose=log_level > 0,
-            )
-        if write_gamma_detail:
-            ConductivityRTAWriter.write_gamma_detail(
-                calc,
-                interaction,
-                i,
-                compression=compression,
-                filename=output_filename,
-                verbose=log_level > 0,
-            )
 
     calc.run(on_grid_point=_on_grid_point)
 

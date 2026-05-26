@@ -219,36 +219,30 @@ class Gruneisen:
     @property
     def mesh_numbers(self) -> NDArray[np.int64] | None:
         """Return mesh numbers."""
-        return self._mesh
+        pass
 
     @property
     def dynamical_matrix(self) -> DynamicalMatrixGL | DynamicalMatrixNAC:
         """Return DynamicalMatrix instance."""
-        return self._dm  # type: ignore[return-value]
+        pass
 
     @property
     def frequencies(self) -> NDArray[np.double] | Sequence[NDArray[np.double]] | None:
         """Return frequencies."""
-        return self._frequencies
+        pass
 
     @property
     def gruneisen_parameters(
         self,
     ) -> NDArray[np.double] | Sequence[NDArray[np.double]] | None:
         """Return mode Grueneisen paraterms."""
-        return self._gruneisen_parameters
+        pass
 
     def get_gruneisen_parameters(
         self,
     ) -> NDArray[np.double] | Sequence[NDArray[np.double]] | None:
         """Return mode Grueneisen paraterms."""
-        warnings.warn(
-            "Use attribute, Gruneisen.gruneisen_parameters "
-            "instead of Gruneisen.get_gruneisen_parameters().",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        return self.gruneisen_parameters
+        pass
 
     def set_qpoints(self, qpoints: NDArray[np.double]) -> None:
         """Set q-points."""
@@ -488,28 +482,6 @@ class Gruneisen:
 
         return dDdu
 
-    def _get_dPhidu(self) -> NDArray[np.double]:
-        fc3 = self._fc3
-        num_atom_prim = len(self._pcell)
-        num_atom_super = len(self._scell)
-        p2s = self._pcell.p2s_map
-        dPhidu = np.zeros((num_atom_prim, num_atom_super, 3, 3, 3, 3), dtype=float)
-
-        for nu in range(num_atom_prim):
-            Y = self._get_Y(nu)
-            for pi in range(num_atom_super):
-                for i in range(3):
-                    for j in range(3):
-                        for k in range(3):
-                            for ll in range(3):
-                                for _ in range(3):
-                                    dPhidu[nu, pi, i, j, k, ll] = (
-                                        fc3[p2s[nu], pi, :, i, j, :] * Y[:, :, k, ll]
-                                    ).sum()
-                                    # Symmetrization?
-                                    # (Y[:,:,k,l] + Y[:,:,l,k]) / 2).sum()
-
-        return dPhidu
 
     def _get_Y(self, nu: int) -> NDArray[np.double]:
         X = self._X

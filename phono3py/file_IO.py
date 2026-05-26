@@ -76,98 +76,7 @@ def write_disp_fc3_yaml(
     This function should not be called from phono3py script from version 3.
 
     """
-    warnings.warn(
-        "write_disp_fc3_yaml() is deprecated.", DeprecationWarning, stacklevel=2
-    )
-
-    w = open(filename, "w")
-    w.write("natom: %d\n" % dataset["natom"])
-
-    num_first = len(dataset["first_atoms"])
-    w.write("num_first_displacements: %d\n" % num_first)
-    if "cutoff_distance" in dataset:
-        w.write("cutoff_distance: %f\n" % dataset["cutoff_distance"])
-
-    num_second = 0
-    num_disp_files = 0
-    for d1 in dataset["first_atoms"]:
-        num_disp_files += 1
-        num_second += len(d1["second_atoms"])
-        for d2 in d1["second_atoms"]:
-            if "included" in d2:
-                if d2["included"]:
-                    num_disp_files += 1
-            else:
-                num_disp_files += 1
-
-    w.write("num_second_displacements: %d\n" % num_second)
-    w.write("num_displacements_created: %d\n" % num_disp_files)
-
-    if "duplicates" in dataset:
-        w.write("duplicates:\n")
-        for i, j in dataset["duplicates"]:
-            w.write("- [ %d, %d ]\n" % (i, j))
-
-    w.write("first_atoms:\n")
-    count1 = 0
-    count2 = len(dataset["first_atoms"])
-    for disp1 in dataset["first_atoms"]:
-        count1 += 1
-        disp_cart1 = disp1["displacement"]
-        w.write("- number: %5d\n" % (disp1["number"] + 1))
-        w.write("  displacement:\n")
-        w.write(
-            "    [%20.16f,%20.16f,%20.16f ] # %05d\n"
-            % (disp_cart1[0], disp_cart1[1], disp_cart1[2], count1)
-        )
-        w.write("  displacement_id: %d\n" % count1)
-        w.write("  second_atoms:\n")
-
-        included = None
-        atom2_list = np.array(
-            [disp2["number"] for disp2 in disp1["second_atoms"]], dtype=int
-        )
-        _, indices = np.unique(atom2_list, return_index=True)
-        for atom2 in atom2_list[indices]:
-            disp2_list = []
-            for disp2 in disp1["second_atoms"]:
-                if disp2["number"] == atom2:
-                    disp2_list.append(disp2)
-
-            disp2 = disp2_list[0]
-            atom2 = disp2["number"]
-            if "included" in disp2:
-                included = disp2["included"]
-            pair_distance = disp2["pair_distance"]
-            w.write("  - number: %5d\n" % (atom2 + 1))
-            w.write("    distance: %f\n" % pair_distance)
-            if included is not None:
-                if included:
-                    w.write("    included: %s\n" % "true")
-                else:
-                    w.write("    included: %s\n" % "false")
-            w.write("    displacements:\n")
-
-            for disp2 in disp2_list:
-                count2 += 1
-
-                # Assert all disp2s belonging to same atom2 appear straight.
-                assert disp2["id"] == count2
-
-                disp_cart2 = disp2["displacement"]
-                w.write(
-                    "    - [%20.16f,%20.16f,%20.16f ] # %05d\n"
-                    % (disp_cart2[0], disp_cart2[1], disp_cart2[2], count2)
-                )
-
-            ids = ["%d" % disp2["id"] for disp2 in disp2_list]
-            w.write("    displacement_ids: [ %s ]\n" % ", ".join(ids))
-
-    _write_cell_yaml(w, supercell)
-
-    w.close()
-
-    return num_first + num_second, num_disp_files
+    pass
 
 
 def write_disp_fc2_yaml(
@@ -180,31 +89,7 @@ def write_disp_fc2_yaml(
     This function should not be called from phono3py script from version 3.
 
     """
-    warnings.warn(
-        "write_disp_fc2_yaml() is deprecated.", DeprecationWarning, stacklevel=2
-    )
-
-    w = open(filename, "w")
-    w.write("natom: %d\n" % dataset["natom"])
-
-    num_first = len(dataset["first_atoms"])
-    w.write("num_first_displacements: %d\n" % num_first)
-    w.write("first_atoms:\n")
-    for i, disp1 in enumerate(dataset["first_atoms"]):
-        disp_cart1 = disp1["displacement"]
-        w.write("- number: %5d\n" % (disp1["number"] + 1))
-        w.write("  displacement:\n")
-        w.write(
-            "    [%20.16f,%20.16f,%20.16f ] # %05d\n"
-            % (disp_cart1[0], disp_cart1[1], disp_cart1[2], i + 1)
-        )
-
-    if supercell is not None:
-        _write_cell_yaml(w, supercell)
-
-    w.close()
-
-    return num_first
+    pass
 
 
 def write_FORCES_FC2(
@@ -499,17 +384,7 @@ def write_datasets_to_hdf5(
     compression: Literal["gzip", "lzf"] | int | None = "gzip",
 ) -> None:
     """Write dataset and phonon_dataset in datasets.hdf5."""
-
-    def _write_dataset(w: Any, dataset: dict, group_name: str) -> None:
-        dataset_w = w.create_group(group_name)
-        for key in dataset:
-            dataset_w.create_dataset(key, data=dataset[key], compression=compression)
-
-    with h5py.File(filename, "w") as w:
-        w.create_dataset("version", data=np.bytes_(__version__))
-        _write_dataset(w, dataset, "dataset")
-        if phonon_dataset:
-            _write_dataset(w, phonon_dataset, "phonon_dataset")
+    pass
 
 
 def write_grid_address_to_hdf5(
@@ -1572,27 +1447,7 @@ def parse_disp_fc2_yaml(
     This function should not be called from phono3py script from version 3.
 
     """
-    warnings.warn(
-        "parse_disp_fc2_yaml() is deprecated.", DeprecationWarning, stacklevel=2
-    )
-
-    dataset = _parse_yaml(filename)
-    natom = dataset["natom"]
-    new_dataset = {}
-    new_dataset["natom"] = natom
-    new_first_atoms = []
-    for first_atoms in dataset["first_atoms"]:
-        first_atoms["number"] -= 1
-        atom1 = first_atoms["number"]
-        disp1 = first_atoms["displacement"]
-        new_first_atoms.append({"number": atom1, "displacement": disp1})
-    new_dataset["first_atoms"] = new_first_atoms
-
-    if return_cell:
-        cell = get_cell_from_disp_yaml(dataset)
-        return new_dataset, cell
-    else:
-        return new_dataset
+    pass
 
 
 def parse_disp_fc3_yaml(
@@ -1603,40 +1458,7 @@ def parse_disp_fc3_yaml(
     This function should not be called from phono3py script from version 3.
 
     """
-    warnings.warn(
-        "parse_disp_fc3_yaml() is deprecated.", DeprecationWarning, stacklevel=2
-    )
-
-    dataset = _parse_yaml(filename)
-    natom = dataset["natom"]
-    new_dataset = {}
-    new_dataset["natom"] = natom
-    if "cutoff_distance" in dataset:
-        new_dataset["cutoff_distance"] = dataset["cutoff_distance"]
-    new_first_atoms = []
-    for first_atoms in dataset["first_atoms"]:
-        atom1 = first_atoms["number"] - 1
-        disp1 = first_atoms["displacement"]
-        new_second_atoms = []
-        for second_atom in first_atoms["second_atoms"]:
-            disp2_dataset = {"number": second_atom["number"] - 1}
-            if "included" in second_atom:
-                disp2_dataset.update({"included": second_atom["included"]})
-            if "distance" in second_atom:
-                disp2_dataset.update({"pair_distance": second_atom["distance"]})
-            for disp2 in second_atom["displacements"]:
-                disp2_dataset.update({"displacement": disp2})
-                new_second_atoms.append(disp2_dataset.copy())
-        new_first_atoms.append(
-            {"number": atom1, "displacement": disp1, "second_atoms": new_second_atoms}
-        )
-    new_dataset["first_atoms"] = new_first_atoms
-
-    if return_cell:
-        cell = get_cell_from_disp_yaml(dataset)
-        return new_dataset, cell
-    else:
-        return new_dataset
+    pass
 
 
 def parse_FORCES_FC2(
@@ -1791,19 +1613,7 @@ def _parse_yaml(file_yaml: str | os.PathLike) -> dict:
     So this is obsolete at v2 and later versions.
 
     """
-    warnings.warn("_parse_yaml() is deprecated.", DeprecationWarning, stacklevel=2)
-
-    import yaml  # type: ignore[import-untyped]
-
-    try:
-        from yaml import CLoader as Loader
-    except ImportError:
-        from yaml import Loader
-
-    with open(file_yaml) as f:
-        string = f.read()
-    data = yaml.load(string, Loader=Loader)
-    return data
+    pass
 
 
 def _parse_force_lines(forcefile: TextIO, num_atom: int) -> NDArray[np.double] | None:
@@ -1830,14 +1640,4 @@ def _write_cell_yaml(w: TextIO, supercell: PhonopyAtoms) -> None:
     These methods are also deprecated.
 
     """
-    warnings.warn("write_cell_yaml() is deprecated.", DeprecationWarning, stacklevel=2)
-
-    w.write("lattice:\n")
-    for axis in supercell.get_cell():  # type: ignore[attr-defined]
-        w.write("- [ %20.15f,%20.15f,%20.15f ]\n" % tuple(axis))
-    symbols = supercell.get_chemical_symbols()  # type: ignore[attr-defined]
-    positions = supercell.get_scaled_positions()  # type: ignore[attr-defined]
-    w.write("atoms:\n")
-    for i, (s, v) in enumerate(zip(symbols, positions, strict=True)):
-        w.write("- symbol: %-2s # %d\n" % (s, i + 1))
-        w.write("  position: [ %18.14f,%18.14f,%18.14f ]\n" % tuple(v))
+    pass

@@ -103,7 +103,7 @@ class Phono3pyYamlLoader(PhonopyYamlLoaderBase):
     @property
     def data(self) -> Phono3pyYamlData:
         """Return Phono3pyYamlData instance."""
-        return self._data
+        pass
 
     def parse(self) -> Phono3pyYamlLoader:
         """Yaml dict is parsed. See docstring of this class."""
@@ -117,19 +117,7 @@ class Phono3pyYamlLoader(PhonopyYamlLoaderBase):
         This method override PhonopyYaml._parse_all_cells.
 
         """
-        super()._parse_all_cells()
-        if "phonon_supercell_matrix" in self._yaml:
-            self._data.phonon_supercell_matrix = np.array(
-                self._yaml["phonon_supercell_matrix"], dtype="int64", order="C"
-            )
-            if "phonon_primitive_cell" in self._yaml:
-                self._data.phonon_primitive = self._parse_cell(
-                    self._yaml["phonon_primitive_cell"]
-                )
-            if "phonon_supercell" in self._yaml:
-                self._data.phonon_supercell = self._parse_cell(
-                    self._yaml["phonon_supercell"]
-                )
+        pass
 
     def _parse_dataset(self) -> None:
         """Parse phonon_dataset.
@@ -154,24 +142,7 @@ class Phono3pyYamlLoader(PhonopyYamlLoaderBase):
         and displacements: of type2 is put under phonon_dataset: block.
 
         """
-        if (
-            self._data.phonon_supercell_matrix is not None
-            and "phonon_displacements" not in self._yaml
-            and "displacements" in self._yaml
-        ):  # old type1
-            self._data.phonon_dataset = self._get_dataset(
-                cast(PhonopyAtoms, self._data.phonon_supercell)
-            )
-            warnings.warn(
-                "This phono3py.yaml format will be deprecated. "
-                "Please update to the new format.",
-                DeprecationWarning,
-                stacklevel=2,
-            )
-        else:
-            self._data.phonon_dataset = self._get_dataset(
-                cast(PhonopyAtoms, self._data.phonon_supercell), key_prefix="phonon_"
-            )
+        pass
 
     def _parse_fc3_dataset(self) -> None:
         """Parse force dataset for fc3.
@@ -358,26 +329,8 @@ class Phono3pyYamlDumper(PhonopyYamlDumperBase):
         This method override PhonopyYaml._cell_info_yaml_lines.
 
         """
-        lines = super()._cell_info_yaml_lines()
-        if self._data.phonon_supercell_matrix is not None:
-            lines += self._supercell_matrix_yaml_lines(
-                self._data.phonon_supercell_matrix, "phonon_supercell_matrix"
-            )
-            lines += self._primitive_yaml_lines(
-                self._data.phonon_primitive, "phonon_primitive_cell"
-            )
-            lines += self._phonon_supercell_yaml_lines()
-        return lines
+        pass
 
-    def _phonon_supercell_yaml_lines(self) -> list[str]:
-        lines = []
-        if self._data.phonon_supercell is not None:
-            s2p_map = getattr(self._data.phonon_primitive, "s2p_map", None)
-            lines += self._cell_yaml_lines(
-                self._data.phonon_supercell, "phonon_supercell", s2p_map
-            )
-            lines.append("")
-        return lines
 
     def _nac_yaml_lines(self) -> list[str]:
         """Get YAML lines for parameters of non-analytical term correction.
@@ -385,13 +338,7 @@ class Phono3pyYamlDumper(PhonopyYamlDumperBase):
         This method override PhonopyYaml._nac_yaml_lines.
 
         """
-        if self._data.phonon_primitive is not None:
-            return self._nac_yaml_lines_given_symbols(
-                self._data.phonon_primitive.symbols
-            )
-        else:
-            assert self._data.primitive is not None
-            return self._nac_yaml_lines_given_symbols(self._data.primitive.symbols)
+        pass
 
     def _displacements_yaml_lines(self, with_forces: bool = False) -> list[str]:
         """Get YAML lines for phonon_dataset and dataset.
@@ -401,19 +348,7 @@ class Phono3pyYamlDumper(PhonopyYamlDumperBase):
         to be also used by Phono3pyYaml.
 
         """
-        lines = []
-        if self._data.phonon_dataset is not None:
-            lines += self._displacements_yaml_lines_2types(
-                self._data.phonon_dataset,
-                with_forces=with_forces,
-                key_prefix="phonon_",
-            )
-            lines.append("")
-        if self._data.dataset is not None:
-            lines += self._fc3_displacements_yaml_lines_2types(
-                self._data.dataset, with_forces=with_forces
-            )
-        return lines
+        pass
 
     def _fc3_displacements_yaml_lines_2types(
         self,
@@ -422,15 +357,7 @@ class Phono3pyYamlDumper(PhonopyYamlDumperBase):
         key_prefix: str = "",
     ) -> list[str]:
         """Choose yaml writer depending on the dataset type."""
-        if "first_atoms" in dataset:
-            return displacements_yaml_lines_type1(
-                dataset, with_forces=with_forces, key_prefix=key_prefix
-            )
-        elif "displacements" in dataset:
-            return self._displacements_yaml_lines_type2(
-                dataset, with_forces=with_forces, key_prefix=key_prefix
-            )
-        return []
+        pass
 
 
 class Phono3pyYaml(PhonopyYaml):
@@ -473,52 +400,52 @@ class Phono3pyYaml(PhonopyYaml):
     @property
     def dataset(self) -> Fc3DisplacementDataset | None:
         """Return dataset of fc3 calculation."""
-        return self._data.dataset
+        pass
 
     @dataset.setter
     def dataset(self, value: Fc3DisplacementDataset | None):
         """Set dataset of fc3 calculation."""
-        self._data.dataset = value
+        pass
 
     @property
     def phonon_primitive(self) -> PhonopyAtoms | None:
         """Return phonon primitive cell of phonopy calculation."""
-        return self._data.phonon_primitive
+        pass
 
     @phonon_primitive.setter
     def phonon_primitive(self, value: PhonopyAtoms):
         """Set phonon primitive cell of phonopy calculation."""
-        self._data.phonon_primitive = value
+        pass
 
     @property
     def phonon_supercell(self) -> PhonopyAtoms | None:
         """Return phonon supercell of phonopy calculation."""
-        return self._data.phonon_supercell
+        pass
 
     @phonon_supercell.setter
     def phonon_supercell(self, value: PhonopyAtoms):
         """Set phonon supercell of phonopy calculation."""
-        self._data.phonon_supercell = value
+        pass
 
     @property
     def phonon_dataset(self) -> DisplacementDataset | None:
         """Return phonon dataset of fc2 calculation."""
-        return self._data.phonon_dataset
+        pass
 
     @phonon_dataset.setter
     def phonon_dataset(self, value: DisplacementDataset | None):
         """Set phonon dataset of fc2 calculation."""
-        self._data.phonon_dataset = value
+        pass
 
     @property
     def phonon_supercell_matrix(self) -> NDArray[np.int64] | None:
         """Return phonon supercell matrix of phonopy calculation."""
-        return self._data.phonon_supercell_matrix
+        pass
 
     @phonon_supercell_matrix.setter
     def phonon_supercell_matrix(self, value: NDArray[np.int64]):
         """Set supercell matrix of phonopy calculation."""
-        self._data.phonon_supercell_matrix = np.array(value, dtype="int64", order="C")
+        pass
 
     def __str__(self) -> str:
         """Return string text of yaml output."""

@@ -288,52 +288,7 @@ def run_pypolymlp_to_compute_phonon_forces(
     log_level: int = 0,
 ) -> None:
     """Run pypolymlp to compute phonon forces."""
-    if ph3py.phonon_mlp_dataset is not None:
-        if log_level:
-            import pypolymlp
-
-            print("-" * 29 + " pypolymlp start " + "-" * 30)
-            print(f"Pypolymlp version {pypolymlp.__version__}")
-            print("Pypolymlp is a generator of polynomial machine learning potentials.")
-            print("Please cite the paper: A. Seko, J. Appl. Phys. 133, 011101 (2023).")
-            print("Pypolymlp is developed at https://github.com/sekocha/pypolymlp.")
-            if mlp_params:
-                print("Parameters:")
-                for k, v in dataclasses.asdict(parse_mlp_params(mlp_params)).items():
-                    if v is not None:
-                        print(f"  {k}: {v}")
-        if log_level:
-            print("Developing MLPs by pypolymlp...", flush=True)
-
-        ph3py.develop_phonon_mlp(params=mlp_params)
-
-        if log_level:
-            print("-" * 30 + " pypolymlp end " + "-" * 31, flush=True)
-
-    if displacement_distance is None:
-        _displacement_distance = 0.01
-    else:
-        _displacement_distance = displacement_distance
-    if log_level:
-        print("Generate random displacements for fc2")
-        print(
-            f"  Displacement distance: {_displacement_distance:.5f}".rstrip("0").rstrip(
-                "."
-            )
-        )
-    ph3py.generate_fc2_displacements(
-        distance=_displacement_distance,
-        is_plusminus=True,
-        number_of_snapshots=number_of_snapshots,
-        random_seed=random_seed,
-    )
-    if log_level:
-        print(
-            f"Evaluate forces in {ph3py.phonon_displacements.shape[0]} "
-            "supercells by pypolymlp",
-            flush=True,
-        )
-    ph3py.evaluate_phonon_mlp()
+    pass
 
 
 def _convert_unit_in_dataset(

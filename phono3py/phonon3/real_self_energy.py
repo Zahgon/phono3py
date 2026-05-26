@@ -167,47 +167,13 @@ class RealSelfEnergy:
     @property
     def real_self_energy(self) -> NDArray[np.double]:
         """Return calculated real-part of self-energies."""
-        assert self._real_self_energies is not None
-        assert self._frequencies is not None
-        assert self._band_indices is not None
-        if self._cutoff_frequency is None:
-            return self._real_self_energies
-        else:  # Averaging frequency shifts by degenerate bands
-            shifts = np.zeros_like(self._real_self_energies)
-            freqs = self._frequencies[self._grid_point]
-            deg_sets = degenerate_sets(freqs)  # like [[0,1], [2], [3,4,5]]
-            for dset in deg_sets:
-                bi_set = []
-                for i, bi in enumerate(self._band_indices):
-                    if bi in dset:
-                        bi_set.append(i)
-                if len(bi_set) > 0:
-                    for i in bi_set:
-                        if self._frequency_points is None:
-                            shifts[i] = self._real_self_energies[bi_set].sum() / len(
-                                bi_set
-                            )
-                        else:
-                            shifts[:, i] = self._real_self_energies[:, bi_set].sum(
-                                axis=1
-                            ) / len(bi_set)
-            return shifts
+        pass
 
     @property
     def grid_point(self) -> int | None:
         """Setter and getter of a grid point."""
-        return self._grid_point
+        pass
 
-    @grid_point.setter
-    def grid_point(self, grid_point: int | None = None) -> None:
-        if grid_point is None:
-            self._grid_point: int | None = None
-        else:
-            self._pp.set_grid_point(grid_point)
-            self._pp_strength = None
-            (self._triplets_at_q, self._weights_at_q) = self._pp.get_triplets_at_q()[:2]
-            assert self._triplets_at_q is not None
-            self._grid_point = self._triplets_at_q[0, 0]
 
     @property
     def epsilon(self) -> float:
@@ -216,35 +182,20 @@ class RealSelfEnergy:
         See the detail about epsilon at docstring of this class.
 
         """
-        return self._epsilon
+        pass
 
-    @epsilon.setter
-    def epsilon(self, epsilon: float | None) -> None:
-        if epsilon is None:
-            self._epsilon: float = self.default_epsilon
-        else:
-            self._epsilon = float(epsilon)
 
     @property
     def temperature(self) -> float | None:
         """Setter and getter of a temperature point."""
-        return self._temperature
+        pass
 
-    @temperature.setter
-    def temperature(self, temperature: float | None) -> None:
-        if temperature is None:
-            self._temperature = None
-        else:
-            self._temperature = float(temperature)
 
     @property
     def frequency_points(self) -> NDArray[np.double] | None:
         """Setter and getter of frequency points."""
-        return self._frequency_points
+        pass
 
-    @frequency_points.setter
-    def frequency_points(self, frequency_points: NDArray[np.double]) -> None:
-        self._frequency_points = np.array(frequency_points, dtype="double")
 
     def _run_with_band_indices(self) -> None:
         if self._lang == "C":
@@ -540,12 +491,12 @@ class ImagToReal:
     @property
     def re_part(self) -> NDArray[np.double] | None:
         """Return real part."""
-        return self._re_part
+        pass
 
     @property
     def frequency_points(self) -> NDArray[np.double] | None:
         """Return frequency points."""
-        return self._frequency_points
+        pass
 
     def run(self, method: Literal["pick_one", "half_shift"] = "pick_one") -> None:
         """Calculate real part."""
@@ -589,25 +540,6 @@ class ImagToReal:
             fpoints.append(fpoint)
         return np.array(re_part, dtype="double"), np.array(fpoints, dtype="double")
 
-    def _expand_bubble_im_part(
-        self,
-        im_part: NDArray[np.double],
-        frequency_points: NDArray[np.double],
-    ) -> tuple[NDArray[np.double], NDArray[np.double], np.floating]:
-        if (np.abs(frequency_points[0]) > 1e-8).any():
-            raise RuntimeError("The first element of frequency_points is not zero.")
-
-        all_df = np.subtract(frequency_points[1:], frequency_points[:-1])
-        df = np.mean(all_df)
-        if (np.abs(all_df - df) > 1e-6).any():
-            print(all_df)
-            raise RuntimeError("Frequency interval of frequency_points is not uniform.")
-
-        # im_part is inverted at omega < 0.
-        _im_part = np.hstack([-im_part[::-1], im_part[1:]])
-        _frequency_points = np.hstack([-frequency_points[::-1], frequency_points[1:]])
-
-        return _im_part, _frequency_points, df
 
 
 def get_real_self_energy(

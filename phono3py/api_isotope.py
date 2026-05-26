@@ -101,27 +101,27 @@ class Phono3pyIsotope:
     @property
     def dynamical_matrix(self) -> DynamicalMatrix | None:
         """Return dynamical matrix class instance."""
-        return self._iso.dynamical_matrix
+        pass
 
     @property
     def grid(self) -> BZGrid:
         """Return BZGrid class instance."""
-        return self._iso.bz_grid
+        pass
 
     @property
     def gamma(self) -> NDArray[np.double]:
         """Return calculated isotope scattering."""
-        return self._gamma
+        pass
 
     @property
     def frequencies(self) -> NDArray[np.double]:
         """Return phonon frequencies at grid points."""
-        return self._iso.get_phonons()[0][self._grid_points]  # type: ignore[index]
+        pass
 
     @property
     def grid_points(self) -> NDArray[np.int64]:
         """Return grid points in BZ-grid."""
-        return self._grid_points
+        pass
 
     def run(
         self,

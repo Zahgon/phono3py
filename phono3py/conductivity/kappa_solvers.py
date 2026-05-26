@@ -117,12 +117,12 @@ class RTAKappaSolver:
     @property
     def kappa(self) -> NDArray[np.double] | None:
         """Return kappa tensor, shape (num_sigma, num_temp, 6)."""
-        return self._kappa
+        pass
 
     @property
     def mode_kappa(self) -> NDArray[np.double]:
         """Return mode kappa, shape (num_sigma, num_temp, num_gp, num_band0, 6)."""
-        return self._mode_kappa
+        pass
 
     def get_extra_kappa_output(self) -> dict[str, NDArray[np.double] | None]:
         """Return extra kappa arrays keyed by HDF5 dataset name."""

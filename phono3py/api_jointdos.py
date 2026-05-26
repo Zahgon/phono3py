@@ -145,12 +145,12 @@ class Phono3pyJointDos:
     @property
     def grid(self) -> BZGrid | None:
         """Return BZGrid class instance."""
-        return self._bz_grid
+        pass
 
     @property
     def nac_params(self) -> dict | None:
         """Setter and getter of parameters for non-analytical term correction."""
-        return self._nac_params
+        pass
 
     @property
     def num_frequency_points_in_batch(self) -> int | None:
@@ -161,78 +161,20 @@ class Phono3pyJointDos:
         but requires more memory.
 
         """
-        return self._num_frequency_points_in_batch
+        pass
 
-    @num_frequency_points_in_batch.setter
-    def num_frequency_points_in_batch(self, nelems_in_batch: int | None) -> None:
-        self._num_frequency_points_in_batch = nelems_in_batch
 
     @property
     def mesh_numbers(self) -> NDArray[np.int64] | None:
         """Setter and getter of sampling mesh numbers in reciprocal space."""
-        if self._bz_grid is None:
-            return None
-        else:
-            return self._bz_grid.D_diag
+        pass
 
-    @mesh_numbers.setter
-    def mesh_numbers(
-        self,
-        mesh_numbers: float
-        | Sequence[int]
-        | Sequence[Sequence[int]]
-        | NDArray[np.int64],
-    ) -> None:
-        self._bz_grid = BZGrid(
-            mesh_numbers,
-            lattice=self._primitive.cell,
-            symmetry_dataset=self._primitive_symmetry.dataset,
-            is_time_reversal=self._is_symmetry,
-            use_grg=self._use_grg,
-            force_SNF=False,
-            SNF_coordinates=self._SNF_coordinates,
-            store_dense_gp_map=True,
-            lang="Rust" if self._lang == "Rust" else "C",
-        )
 
     def initialize(
         self, mesh: float | Sequence[int] | Sequence[Sequence[int]] | NDArray[np.int64]
     ) -> None:
         """Initialize JointDos."""
-        self.mesh_numbers = mesh
-        assert self._bz_grid is not None
-        self._jdos = JointDos(
-            self._primitive,
-            self._supercell,
-            self._bz_grid,
-            self._fc2,
-            nac_params=self._nac_params,
-            cutoff_frequency=self._cutoff_frequency,
-            frequency_factor_to_THz=self._frequency_factor_to_THz,
-            frequency_scale_factor=self._frequency_scale_factor,
-            is_mesh_symmetry=self._is_mesh_symmetry,
-            symprec=self._symprec,
-            filename=self._filename,
-            log_level=self._log_level,
-            lang=self._lang,
-        )
-        if self._log_level:
-            print("Generating grid system ... ", end="", flush=True)
-
-        if self._log_level:
-            assert self._bz_grid is not None
-            if self._bz_grid.grid_matrix is None:
-                print("[ %d %d %d ]" % tuple(self._bz_grid.D_diag))
-            else:
-                print("")
-                print(
-                    "Generalized regular grid: [ %d %d %d ]"
-                    % tuple(self._bz_grid.D_diag)
-                )
-                print("Grid generation matrix:")
-                print("  [ %d %d %d ]" % tuple(self._bz_grid.grid_matrix[0]))
-                print("  [ %d %d %d ]" % tuple(self._bz_grid.grid_matrix[1]))
-                print("  [ %d %d %d ]" % tuple(self._bz_grid.grid_matrix[2]))
+        pass
 
     def run(
         self,
@@ -349,15 +291,14 @@ class Phono3pyJointDos:
     @property
     def dynamical_matrix(self) -> DynamicalMatrix:
         """Return DynamicalMatrix class instance."""
-        assert self._jdos is not None
-        return self._jdos.dynamical_matrix
+        pass
 
     @property
     def frequency_points(self) -> NDArray[np.double] | None:
         """Return frequency points."""
-        return self._frequency_points
+        pass
 
     @property
     def joint_dos(self) -> NDArray[np.double] | None:
         """Return calculated joint-density-of-states."""
-        return self._joint_dos
+        pass

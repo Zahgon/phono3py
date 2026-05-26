@@ -335,7 +335,7 @@ def build_options(_options_type: type[_TOptions], **kwargs: Any) -> _TOptions:
     modules without repeating explicit key-to-value dict literals.
 
     """
-    return cast(_TOptions, kwargs)
+    pass
 
 
 def select_colmat_solver(pinv_solver: int) -> int:

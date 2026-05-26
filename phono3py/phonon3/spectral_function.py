@@ -281,93 +281,35 @@ class SpectralFunction:
     @property
     def spectral_functions(self) -> NDArray[np.double] | None:
         """Return calculated spectral functions."""
-        return self._spectral_functions
+        pass
 
     @property
     def shifts(self) -> NDArray[np.double] | None:
         """Return real part of self energies."""
-        return self._deltas
+        pass
 
     @property
     def half_linewidths(self) -> NDArray[np.double] | None:
         """Return imaginary part of self energies."""
-        return self._gammas
+        pass
 
     @property
     def frequency_points(self) -> NDArray[np.double] | None:
         """Return frequency points."""
-        return self._frequency_points
+        pass
 
     @property
     def grid_points(self) -> NDArray[np.int64]:
         """Return grid points."""
-        return self._grid_points
+        pass
 
     @property
     def sigmas(self) -> list[float | None]:
         """Return sigmas."""
-        return self._sigmas
+        pass
 
-    def _prepare(self) -> None:
-        self._set_frequency_points()
-        assert self._temperatures is not None
-        assert self._frequency_points is not None
-        self._gammas = np.zeros(  # type: ignore[call-overload]
-            (
-                len(self._sigmas),
-                len(self._temperatures),
-                len(self._grid_points),
-                len(self._pp.band_indices),
-                len(self._frequency_points),
-            ),
-            dtype="double",
-            order="C",
-        )
-        self._deltas = np.zeros_like(self._gammas)
-        self._spectral_functions = np.zeros_like(self._gammas)
-        self._gp_index = 0
 
-    def _run_gamma(
-        self,
-        ise: ImagSelfEnergy,
-        i: int,
-        sigma: float | None,
-        sigma_i: int,
-    ) -> None:
-        if self._log_level:
-            print("* Imaginary part of self energy")
 
-        assert self._frequency_points is not None
-        assert self._temperatures is not None
-        assert self._gammas is not None
-        ise.set_sigma(sigma)
-        run_ise_at_frequency_points_batch(
-            i,
-            sigma_i,
-            self._frequency_points,
-            ise,
-            self._temperatures,
-            self._gammas,
-            nelems_in_batch=self._num_points_in_batch,
-            log_level=self._log_level,
-        )
-
-    def _run_delta(self, i: int, sigma_i: int) -> None:
-        if self._log_level:
-            print("* Real part of self energy")
-            print("Running Kramers-Kronig relation integration...")
-
-        assert self._temperatures is not None
-        assert self._gammas is not None
-        assert self._deltas is not None
-        assert self._frequency_points is not None
-        for j, _ in enumerate(self._temperatures):
-            for k, _ in enumerate(self._pp.band_indices):
-                re_part, fpoints = imag_to_real(
-                    self._gammas[sigma_i, j, i, k], self._frequency_points
-                )
-                self._deltas[sigma_i, j, i, k] = -re_part
-        assert (np.abs(self._frequency_points - fpoints) < 1e-8).all()
 
     def _run_spectral_function(self, i: int, grid_point: int, sigma_i: int) -> None:
         """Compute spectral functions from self-energies.
@@ -385,56 +327,6 @@ class SpectralFunction:
         approximately 1 for each phonon mode.
 
         """
-        if self._log_level:
-            print("* Spectral function")
-        assert self._temperatures is not None
-        assert self._gammas is not None
-        assert self._deltas is not None
-        assert self._spectral_functions is not None
-        frequencies = self._pp.get_phonons()[0]
-        assert frequencies is not None
-        for j, _ in enumerate(self._temperatures):
-            for k, bi in enumerate(self._pp.band_indices):
-                freq = frequencies[grid_point, bi]
-                gammas = self._gammas[sigma_i, j, i, k]
-                deltas = self._deltas[sigma_i, j, i, k]
-                vals = self._get_spectral_function(gammas, deltas, freq)
-                self._spectral_functions[sigma_i, j, i, k] = vals
+        pass
 
-    def _get_spectral_function(
-        self,
-        gammas: NDArray[np.double],
-        deltas: NDArray[np.double],
-        freq: NDArray[np.double],
-    ) -> NDArray[np.double]:
-        assert self._frequency_points is not None
-        fpoints = self._frequency_points
-        nums = 4 * freq**2 * gammas / np.pi
-        denoms = (fpoints**2 - freq**2 - 2 * freq * deltas) ** 2 + (
-            2 * freq * gammas
-        ) ** 2
-        vals = np.where(denoms > 0, nums / denoms, 0)
-        return vals
 
-    def _set_frequency_points(self) -> None:
-        phonon_done = self._pp.get_phonons()[2]
-        assert phonon_done is not None
-        if (phonon_done == 0).any():
-            if self._log_level:
-                print("Running harmonic phonon calculations...")
-            self._pp.run_phonon_solver()
-
-        # Set phonon at Gamma without NAC for finding max_phonon_freq.
-        self._pp.run_phonon_solver_at_gamma()
-        phonons = self._pp.get_phonons()[0]
-        assert phonons is not None
-        max_phonon_freq = np.amax(phonons)
-        self._pp.run_phonon_solver_at_gamma(is_nac=True)
-
-        self._frequency_points = get_frequency_points(
-            max_phonon_freq=max_phonon_freq,
-            sigmas=self._sigmas,
-            frequency_points=self._frequency_points_in,
-            frequency_step=self._frequency_step,
-            num_frequency_points=self._num_frequency_points,
-        )

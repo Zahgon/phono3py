@@ -272,11 +272,7 @@ class ImagSelfEnergy:
     @property
     def imag_self_energy(self) -> NDArray[np.double] | None:
         """Return calculated imaginary-part of self-energies."""
-        if self._cutoff_frequency is None:
-            return self._imag_self_energy
-        else:
-            assert self._imag_self_energy is not None
-            return self._average_by_degeneracy(self._imag_self_energy)
+        pass
 
     def get_imag_self_energy(self) -> NDArray[np.double] | None:
         """Return calculated imaginary-part of self-energies."""
@@ -311,17 +307,11 @@ class ImagSelfEnergy:
     @property
     def detailed_imag_self_energy(self) -> NDArray[np.double] | None:
         """Return triplets contributions to imaginary-part of self-energies."""
-        return self._detailed_imag_self_energy
+        pass
 
     def get_detailed_imag_self_energy(self) -> NDArray[np.double] | None:
         """Return triplets contributions to imaginary-part of self-energies."""
-        warnings.warn(
-            "Use attribute, ImagSelfEnergy.detailed_imag_self_energy "
-            "instead of ImagSelfEnergy.get_detailed_imag_self_energy().",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        return self.detailed_imag_self_energy
+        pass
 
     def get_integration_weights(
         self,
@@ -336,17 +326,11 @@ class ImagSelfEnergy:
     @property
     def unit_conversion_factor(self) -> float:
         """Return unit conversion factor of gamma."""
-        return self._unit_conversion
+        pass
 
     def get_unit_conversion_factor(self) -> float:
         """Return unit conversion factor of gamma."""
-        warnings.warn(
-            "Use attribute, ImagSelfEnergy.unit_conversion_factor "
-            "instead of ImagSelfEnergy.get_unit_conversion_factor().",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        return self.unit_conversion_factor
+        pass
 
     def set_grid_point(self, grid_point: int | None = None) -> None:
         """Set a grid point at which calculation will be performed."""
@@ -376,46 +360,22 @@ class ImagSelfEnergy:
     @property
     def frequency_points(self) -> NDArray[np.double] | None:
         """Getter and setter of sampling frequency points."""
-        return self._frequency_points
+        pass
 
-    @frequency_points.setter
-    def frequency_points(self, frequency_points: NDArray[np.double] | None) -> None:
-        if frequency_points is None:
-            self._frequency_points = None
-        else:
-            self._frequency_points = np.array(frequency_points, dtype="double")
 
     def set_frequency_points(self, frequency_points: NDArray[np.double] | None) -> None:
         """Set frequency points where spectrum calculation will be performed."""
-        warnings.warn(
-            "Use attribute, ImagSelfEnergy.frequency_points "
-            "instead of ImagSelfEnergy.set_frequency_points().",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        self.frequency_points = frequency_points
+        pass
 
     @property
     def temperature(self) -> float | None:
         """Getter and setter of temperature."""
-        return self._temperature
+        pass
 
-    @temperature.setter
-    def temperature(self, temperature: float | None) -> None:
-        if temperature is None:
-            self._temperature = None
-        else:
-            self._temperature = float(temperature)
 
     def set_temperature(self, temperature: float | None) -> None:
         """Set temperature where calculation will be performed."""
-        warnings.warn(
-            "Use attribute, ImagSelfEnergy.temperature "
-            "instead of ImagSelfEnergy.set_temperature().",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        self.temperature = temperature
+        pass
 
     def set_averaged_pp_interaction(self, ave_pp: NDArray[np.double]) -> None:
         """Set averaged ph-ph interactions.

@@ -422,24 +422,6 @@ def _run_standard_lbte(
             compression if isinstance(compression, str) else "gzip"
         )
 
-        def _on_grid_point(i: int) -> None:
-            if write_pp:
-                write_pp_interaction(
-                    lbte,
-                    interaction,
-                    i,
-                    filename=output_filename,
-                    compression=compression_pp,
-                )
-            if write_collision:
-                ConductivityLBTEWriter.write_collision(
-                    lbte,
-                    interaction,
-                    i=i,
-                    is_reducible_collision_matrix=is_reducible_collision_matrix,
-                    is_one_gp_colmat=(grid_points is not None),
-                    filename=output_filename,
-                )
 
         lbte.run(
             on_grid_point=_on_grid_point if (write_pp or write_collision) else None

@@ -244,9 +244,7 @@ class CollisionMatrixKernel:
         LBTESolveResult
 
         """
-        for _ in self.solve_iter(aggregates):
-            pass
-        return self._build_result()
+        pass
 
     def solve_iter(
         self,
@@ -298,7 +296,7 @@ class CollisionMatrixKernel:
             Temperature index.
 
         """
-        return self._get_main_diagonal(i_gp, i_sigma, i_temp)
+        pass
 
     # ------------------------------------------------------------------
     # Properties
@@ -307,22 +305,22 @@ class CollisionMatrixKernel:
     @property
     def kappa(self) -> NDArray[np.double]:
         """Return LBTE thermal conductivity, shape (num_sigma, num_temp, 6)."""
-        return self._kappa
+        pass
 
     @property
     def kappa_RTA(self) -> NDArray[np.double]:
         """Return RTA thermal conductivity, shape (num_sigma, num_temp, 6)."""
-        return self._kappa_RTA
+        pass
 
     @property
     def mode_kappa(self) -> NDArray[np.double]:
         """Return mode LBTE kappa."""
-        return self._mode_kappa
+        pass
 
     @property
     def mode_kappa_RTA(self) -> NDArray[np.double]:
         """Return mode RTA kappa."""
-        return self._mode_kappa_RTA
+        pass
 
     @property
     def collision_matrix(self) -> NDArray[np.double] | None:
@@ -337,17 +335,17 @@ class CollisionMatrixKernel:
     @property
     def collision_eigenvalues(self) -> NDArray[np.double] | None:
         """Return eigenvalues of collision matrix."""
-        return self._collision_eigenvalues
+        pass
 
     @property
     def f_vectors(self) -> NDArray[np.double] | None:
         """Return f-vectors, shape (num_gp, num_band0, 3)."""
-        return self._f_vectors
+        pass
 
     @property
     def mfp(self) -> NDArray[np.double] | None:
         """Return mean free path."""
-        return self._mfp
+        pass
 
     # ------------------------------------------------------------------
     # Template methods (overridden by subclasses)
@@ -413,15 +411,7 @@ class CollisionMatrixKernel:
 
     def _build_result(self) -> LBTESolveResult:
         """Build LBTESolveResult from current solver state."""
-        return LBTESolveResult(
-            kappa=self._kappa,
-            kappa_RTA=self._kappa_RTA,
-            mode_kappa=self._mode_kappa,
-            mode_kappa_RTA=self._mode_kappa_RTA,
-            collision_eigenvalues=self._collision_eigenvalues,
-            f_vectors=self._f_vectors,  # type: ignore[arg-type]
-            mfp=self._mfp,  # type: ignore[arg-type]
-        )
+        pass
 
     def _get_main_diagonal(self, i: int, j: int, k: int) -> NDArray[np.double]:
         """Return main diagonal of collision matrix at grid point i.

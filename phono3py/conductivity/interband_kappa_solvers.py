@@ -125,7 +125,7 @@ class InterBandRTAKappaSolver:
         Shape: (num_sigma, num_temp, 6).
 
         """
-        return self._kappa
+        pass
 
     @property
     def kappa_intra(self) -> NDArray[np.double] | None:
@@ -134,7 +134,7 @@ class InterBandRTAKappaSolver:
         Shape: (num_sigma, num_temp, 6).
 
         """
-        return self._kappa_intra
+        pass
 
     @property
     def kappa_inter(self) -> NDArray[np.double] | None:
@@ -143,10 +143,7 @@ class InterBandRTAKappaSolver:
         Shape: (num_sigma, num_temp, 6).
 
         """
-        if self._kappa is None or self._kappa_intra is None:
-            return None
-
-        return self._kappa - self._kappa_intra
+        pass
 
     @property
     def mode_kappa_matrix(self) -> NDArray[np.double] | None:
@@ -155,7 +152,7 @@ class InterBandRTAKappaSolver:
         Shape: (num_sigma, num_temp, num_gp, num_band0, num_band, 6).
 
         """
-        return self._mode_kappa_matrix
+        pass
 
     def get_extra_kappa_output(self) -> dict[str, NDArray[np.double] | None]:
         """Return extra kappa arrays keyed by HDF5 dataset name."""
@@ -313,7 +310,7 @@ class InterBandLBTEKappaSolver:
         Shape: (num_sigma, num_temp, 6).
 
         """
-        return self._solver.kappa + self._kappa_inter
+        pass
 
     @property
     def kappa_intra_exact(self) -> NDArray[np.double]:
@@ -322,7 +319,7 @@ class InterBandLBTEKappaSolver:
         Shape: (num_sigma, num_temp, 6).
 
         """
-        return self._solver.kappa
+        pass
 
     @property
     def kappa_intra_RTA(self) -> NDArray[np.double]:
@@ -331,7 +328,7 @@ class InterBandLBTEKappaSolver:
         Shape: (num_sigma, num_temp, 6).
 
         """
-        return self._solver.kappa_RTA
+        pass
 
     @property
     def kappa_inter(self) -> NDArray[np.double] | None:
@@ -340,7 +337,7 @@ class InterBandLBTEKappaSolver:
         Shape: (num_sigma, num_temp, 6).
 
         """
-        return self._kappa_inter
+        pass
 
     @property
     def mode_kappa_matrix(self) -> NDArray[np.double] | None:
@@ -349,7 +346,7 @@ class InterBandLBTEKappaSolver:
         Shape: (num_sigma, num_temp, num_gp, num_band0, num_band, 6).
 
         """
-        return self._mode_kappa_matrix
+        pass
 
     def get_extra_kappa_output(self) -> dict[str, NDArray[np.double] | None]:
         """Return extra LBTE kappa arrays keyed by HDF5 dataset name."""

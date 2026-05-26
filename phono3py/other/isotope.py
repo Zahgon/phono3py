@@ -246,39 +246,33 @@ class Isotope:
     @property
     def sigma(self) -> float | None:
         """Setter and getter of smearing width."""
-        return self._sigma
+        pass
 
-    @sigma.setter
-    def sigma(self, sigma: float | None) -> None:
-        if sigma is None:
-            self._sigma = None
-        else:
-            self._sigma = float(sigma)
 
     @property
     def dynamical_matrix(self) -> DynamicalMatrix | None:
         """Return DynamicalMatrix* class instance."""
-        return self._dm
+        pass
 
     @property
     def band_indices(self) -> NDArray[np.int64]:
         """Return specified band indices."""
-        return self._band_indices
+        pass
 
     @property
     def gamma(self) -> NDArray[np.double] | None:
         """Return scattering strength."""
-        return self._gamma
+        pass
 
     @property
     def bz_grid(self) -> BZGrid:
         """Return BZgrid class instance."""
-        return self._bz_grid
+        pass
 
     @property
     def mass_variances(self) -> NDArray[np.double]:
         """Return mass variances."""
-        return self._mass_variances
+        pass
 
     def get_phonons(
         self,
@@ -327,11 +321,7 @@ class Isotope:
         self, nac_q_direction: Sequence[float] | NDArray[np.double] | None = None
     ) -> None:
         """Set q-direction at q->0 used for NAC."""
-        self._nac_q_direction = (
-            np.array(nac_q_direction, dtype="double")
-            if nac_q_direction is not None
-            else None
-        )
+        pass
 
     def _run_c(self) -> None:
         assert self._grid_points is not None

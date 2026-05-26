@@ -78,7 +78,7 @@ class GroupVelocitySolver:
     @property
     def gv_delta_q(self) -> float | None:
         """Return delta-q used for finite-difference group velocity."""
-        return self._gv_delta_q
+        pass
 
     def compute(self, grid_point: int) -> VelocityResult:
         """Compute group velocity and v x v product at a grid point.

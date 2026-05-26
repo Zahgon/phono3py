@@ -156,27 +156,27 @@ class SupercellPhonon:
     @property
     def eigenvalues(self) -> NDArray[np.double]:
         """Return eigenvalues."""
-        return self._eigenvalues
+        pass
 
     @property
     def eigenvectors(self) -> NDArray[np.double]:
         """Return eigenvectors."""
-        return self._eigenvectors
+        pass
 
     @property
     def frequencies(self) -> NDArray[np.double]:
         """Return frequencies."""
-        return self._frequencies
+        pass
 
     @property
     def force_constants(self) -> NDArray[np.double]:
         """Return harmonic force cosntants."""
-        return self._force_constants
+        pass
 
     @property
     def supercell(self) -> PhonopyAtoms:
         """Return supercell."""
-        return self._supercell
+        pass
 
 
 class DispCorrMatrix:
@@ -262,22 +262,22 @@ class DispCorrMatrix:
     @property
     def upsilon_matrix(self) -> NDArray[np.double] | None:
         """Return Upsilon matrix."""
-        return self._upsilon_matrix
+        pass
 
     @property
     def psi_matrix(self) -> NDArray[np.double] | None:
         """Return Psi matrix."""
-        return self._psi_matrix
+        pass
 
     @property
     def supercell_phonon(self) -> SupercellPhonon:
         """Return SupercellPhonon class instance."""
-        return self._supercell_phonon
+        pass
 
     @property
     def prefactor(self) -> float | None:
         """Return prefactor of probability distribution."""
-        return self._prefactor
+        pass
 
 
 class DispCorrMatrixMesh:
@@ -320,7 +320,7 @@ class DispCorrMatrixMesh:
     @property
     def commensurate_points(self) -> NDArray[np.double]:
         """Return commensurate points."""
-        return self._d2f.commensurate_points
+        pass
 
     def run(
         self,
@@ -368,12 +368,12 @@ class DispCorrMatrixMesh:
     @property
     def upsilon_matrix(self) -> NDArray[np.double] | None:
         """Return Upsilon matrix."""
-        return self._upsilon_matrix
+        pass
 
     @property
     def psi_matrix(self) -> NDArray[np.double] | None:
         """Return Psi matrix."""
-        return self._psi_matrix
+        pass
 
 
 class SecondOrderFC:
@@ -434,17 +434,17 @@ class SecondOrderFC:
     @property
     def displacements(self) -> NDArray[np.double]:
         """Return input displacements."""
-        return self._displacements
+        pass
 
     @property
     def forces(self) -> NDArray[np.double]:
         """Return input forces."""
-        return self._forces
+        pass
 
     @property
     def fc2(self) -> NDArray[np.double] | None:
         """Return fc2 calculated stochastically."""
-        return self._fc2
+        pass
 
     def run(self, T: float = 300.0) -> None:
         """Calculate fc2 stochastically.
@@ -550,22 +550,22 @@ class ThirdOrderFC:
     @property
     def displacements(self) -> NDArray[np.double]:
         """Return input displacements."""
-        return self._displacements
+        pass
 
     @property
     def forces(self) -> NDArray[np.double]:
         """Return input forces."""
-        return self._forces
+        pass
 
     @property
     def fc3(self) -> NDArray[np.double] | None:
         """Return fc3 calculated stochastically."""
-        return self._fc3
+        pass
 
     @property
     def ff(self) -> NDArray[np.double] | None:
         """Return force matrix."""
-        return self._fmat
+        pass
 
     def run(self, T: float = 300.0) -> None:
         """Calculate fc3 stochastically."""

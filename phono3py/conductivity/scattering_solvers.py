@@ -430,22 +430,22 @@ class RTAScatteringSolver:
     @property
     def is_full_pp(self) -> bool:
         """Return True if averaged ph-ph interaction will be computed."""
-        return self._is_full_pp or self._use_const_ave_pp
+        pass
 
     @property
     def gamma_N(self) -> NDArray[np.double] | None:
         """Return Normal-process part of gamma from last compute call."""
-        return self._gamma_N
+        pass
 
     @property
     def gamma_U(self) -> NDArray[np.double] | None:
         """Return Umklapp-process part of gamma from last compute call."""
-        return self._gamma_U
+        pass
 
     @property
     def gamma_detail_at_q(self) -> NDArray[np.double] | None:
         """Return per-triplet gamma from last compute call."""
-        return self._gamma_detail_at_q
+        pass
 
     def compute(self, grid_point: int) -> ScatteringResult:
         """Compute ph-ph linewidth at a grid point.
@@ -924,7 +924,7 @@ class RTAScatteringSolver:
     @property
     def supports_rust_batching(self) -> bool:
         """Whether ``compute_batched`` goes through the Rust batched path."""
-        return self._lang == "Rust" and not self._requires_full_gamma_path()
+        pass
 
     def compute_batched(self, grid_points: Sequence[int]) -> list[dict]:
         """Compute ph-ph linewidth at multiple grid points in one Rust call.
@@ -1159,7 +1159,7 @@ class IsotopeScatteringSolver:
     @property
     def isotope(self) -> Isotope:
         """Return the wrapped Isotope instance."""
-        return self._isotope
+        pass
 
     def compute(self, grid_point: int) -> NDArray[np.double]:
         """Compute isotope linewidth at a grid point.

@@ -136,21 +136,18 @@ class JointDos:
     @property
     def dynamical_matrix(self) -> DynamicalMatrix:
         """Return dynamical matrix class instance."""
-        return self._dm
+        pass
 
     @property
     def joint_dos(self) -> NDArray[np.double] | None:
         """Return joint-density-of-states."""
-        return self._joint_dos
+        pass
 
     @property
     def frequency_points(self) -> NDArray[np.double] | None:
         """Getter and setter of frequency points."""
-        return self._frequency_points
+        pass
 
-    @frequency_points.setter
-    def frequency_points(self, frequency_points: NDArray[np.double]) -> None:
-        self._frequency_points = np.array(frequency_points, dtype="double")
 
     def get_phonons(
         self,
@@ -165,60 +162,40 @@ class JointDos:
     @property
     def primitive(self) -> Primitive:
         """Return primitive cell."""
-        return self._primitive
+        pass
 
     @property
     def supercell(self) -> Supercell:
         """Return supercell."""
-        return self._supercell
+        pass
 
     @property
     def mesh_numbers(self) -> NDArray[np.int64]:
         """Return mesh numbers by three integer values."""
-        return self._bz_grid.D_diag
+        pass
 
     @property
     def nac_q_direction(self) -> NDArray[np.double] | None:
         """Getter and setter of q-direction for NAC."""
-        return self._nac_q_direction
+        pass
 
-    @nac_q_direction.setter
-    def nac_q_direction(
-        self, nac_q_direction: Sequence[float] | NDArray[np.double] | None = None
-    ) -> None:
-        if nac_q_direction is None:
-            self._nac_q_direction = None
-        else:
-            self._nac_q_direction = np.array(nac_q_direction, dtype="double")
 
     @property
     def sigma(self) -> float | None:
         """Getter and setter of sigma."""
-        return self._sigma
+        pass
 
-    @sigma.setter
-    def sigma(self, sigma: float | None) -> None:
-        if sigma is None:
-            self._sigma = None
-        else:
-            self._sigma = float(sigma)
 
     @property
     def bz_grid(self) -> BZGrid:
         """Setter and getter of BZGrid."""
-        return self._bz_grid
+        pass
 
     @property
     def temperature(self) -> float | None:
         """Setter and getter of temperature."""
-        return self._temperature
+        pass
 
-    @temperature.setter
-    def temperature(self, temperature: float | None) -> None:
-        if temperature is None:
-            self._temperature = None
-        else:
-            self._temperature = float(temperature)
 
     def get_triplets_at_q(
         self,

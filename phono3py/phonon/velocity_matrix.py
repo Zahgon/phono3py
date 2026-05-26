@@ -111,14 +111,14 @@ class VelocityMatrix(GroupVelocity):
             dtype=complex that is "c%d" % (np.dtype('double').itemsize * 2)
 
         """
-        return self._velocity_matrices
+        pass
 
     @property
     def group_velocities(
         self,
     ) -> NDArray[np.double] | None:
         """Return group velocities."""
-        return self._group_velocities
+        pass
 
     def _calculate_velocity_matrix_at_q(
         self, q: NDArray[np.double]
@@ -203,16 +203,4 @@ class VelocityMatrix(GroupVelocity):
 
     def _get_little_group(self, q: NDArray[np.double]) -> list[NDArray[np.double]]:
         """Return little group rotations at q."""
-        assert (
-            self._reciprocal_operations is not None
-            and self._rotations_cartesian is not None
-        )
-        rotations = []
-        for r, r_cart in zip(
-            self._reciprocal_operations, self._rotations_cartesian, strict=True
-        ):
-            q_in_BZ = q - np.rint(q)
-            diff = q_in_BZ - r @ q_in_BZ
-            if (np.abs(diff) < LITTLE_GROUP_TOLERANCE).all():
-                rotations.append(r_cart)
-        return rotations
+        pass

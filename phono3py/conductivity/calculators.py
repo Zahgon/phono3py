@@ -60,18 +60,7 @@ def _build_isotope_solver(
     lang: Literal["C", "Python", "Rust"] = "Rust",
 ) -> IsotopeScatteringSolver:
     """Build an IsotopeScatteringSolver from Interaction and KappaSettings."""
-    isotope = Isotope(
-        kappa_settings.mesh_numbers,
-        pp.primitive,
-        mass_variances=mass_variances,
-        bz_grid=kappa_settings.bz_grid,
-        frequency_factor_to_THz=pp.frequency_factor_to_THz,
-        symprec=pp.primitive_symmetry.tolerance,
-        cutoff_frequency=kappa_settings.cutoff_frequency,
-        lapack_zheev_uplo=pp.lapack_zheev_uplo,
-        lang=lang,
-    )
-    return IsotopeScatteringSolver(isotope, kappa_settings.sigmas, log_level=log_level)
+    pass
 
 
 def _prepare_isotope_phonons(
@@ -279,7 +268,7 @@ class ConductivityCalculatorBase(abc.ABC):
     @property
     def kappa_settings(self) -> KappaSettings:
         """Return the kappa settings."""
-        return self._kappa_settings
+        pass
 
     # ------------------------------------------------------------------
     # Properties -- grid / phonon metadata
@@ -288,63 +277,57 @@ class ConductivityCalculatorBase(abc.ABC):
     @property
     def mesh_numbers(self) -> NDArray[np.int64]:
         """Return BZ mesh numbers."""
-        return self._kappa_settings.mesh_numbers
+        pass
 
     @property
     def bz_grid(self) -> BZGrid:
         """Return BZ grid object."""
-        return self._kappa_settings.bz_grid
+        pass
 
     @property
     def frequencies(self) -> NDArray[np.double]:
         """Return phonon frequencies at the iterated grid points."""
-        return self._frequencies[self._kappa_settings.grid_points]
+        pass
 
     @property
     def qpoints(self) -> NDArray[np.double]:
         """Return q-point coordinates of the iterated grid points."""
-        return np.array(
-            get_qpoints_from_bz_grid_points(
-                self._kappa_settings.grid_points, self._kappa_settings.bz_grid
-            ),
-            dtype="double",
-            order="C",
-        )
+        pass
 
     @property
     def grid_points(self) -> NDArray[np.int64]:
         """Return BZ grid point indices that were iterated."""
-        return self._kappa_settings.grid_points
+        pass
 
     @property
     def grid_weights(self) -> NDArray[np.int64]:
         """Return symmetry weights of the iterated grid points."""
-        return self._kappa_settings.grid_weights
+        pass
 
     @property
     def temperatures(self) -> NDArray[np.double] | None:
         """Return temperatures in Kelvin."""
-        return self._kappa_settings.temperatures
+        pass
 
     @property
     def sigmas(self) -> list[float | None]:
         """Return smearing widths."""
-        return self._kappa_settings.sigmas
+        pass
 
     @property
     def sigma_cutoff_width(self) -> float | None:
         """Return smearing cutoff width."""
-        return self._sigma_cutoff_width
+        pass
 
     @property
     def boundary_mfp(self) -> float | None:
         """Return boundary mean free path in micrometres."""
-        return self._kappa_settings.boundary_mfp
+        pass
 
     @property
     def grid_point_count(self) -> int:
         """Return number of grid points processed so far."""
-        return self._grid_point_count
+        pass
 
     # ------------------------------------------------------------------
     # Properties -- computed physical quantities (shared)
@@ -353,31 +336,28 @@ class ConductivityCalculatorBase(abc.ABC):
     @property
     def gamma(self) -> NDArray[np.double] | None:
         """Return ph-ph gamma, shape (num_sigma, num_temp, num_gp, num_band0)."""
-        return self._gamma
+        pass
 
-    @gamma.setter
-    def gamma(self, value: NDArray[np.double]) -> None:
-        self._gamma = value
 
     @property
     def gamma_isotope(self) -> NDArray[np.double] | None:
         """Return isotope gamma, shape (num_sigma, num_gp, num_band0)."""
-        return self._gamma_iso
+        pass
 
     @property
     def group_velocities(self) -> NDArray[np.double] | None:
         """Return group velocities, shape (num_gp, num_band0, 3)."""
-        return self._gv
+        pass
 
     @property
     def mode_heat_capacities(self) -> NDArray[np.double] | None:
         """Return mode heat capacities, shape (num_temp, num_gp, num_band0)."""
-        return self._cv
+        pass
 
     @property
     def averaged_pp_interaction(self) -> NDArray[np.double] | None:
         """Return averaged ph-ph interaction, shape (num_gp, num_band0)."""
-        return self._averaged_pp_interaction
+        pass
 
     def __getattr__(self, name: str) -> object:
         """Delegate unknown attribute lookups to the kappa solver.
@@ -574,32 +554,24 @@ class RTACalculator(ConductivityCalculatorBase):
     @property
     def gv_by_gv(self) -> NDArray[np.double] | None:
         """Return symmetrised v-outer-v, shape (num_gp, num_band0, 6)."""
-        return self._gv_by_gv
+        pass
 
     @ConductivityCalculatorBase.gamma.setter  # type: ignore[attr-defined]
     def gamma(self, gamma: NDArray[np.double]) -> None:
         """Set gamma and mark as read from file."""
-        self._gamma = gamma
-        self._read_gamma = True
+        pass
 
     @property
     def gamma_elph(self) -> NDArray[np.double] | None:
         """Return el-ph gamma, shape (num_sigma, num_temp, num_gp, num_band0)."""
-        return self._gamma_elph
+        pass
 
-    @gamma_elph.setter
-    def gamma_elph(self, gamma_elph: NDArray[np.double] | None) -> None:
-        self._gamma_elph = gamma_elph
 
     @property
     def gamma_isotope(self) -> NDArray[np.double] | None:
         """Return isotope gamma, shape (num_sigma, num_gp, num_band0)."""
-        return self._gamma_iso
+        pass
 
-    @gamma_isotope.setter
-    def gamma_isotope(self, gamma_iso: NDArray[np.double] | None) -> None:
-        self._gamma_iso = gamma_iso
-        self._read_gamma_iso = gamma_iso is not None
 
     def get_extra_grid_point_output(self) -> dict[str, Any] | None:
         """Return per-grid-point extra arrays stored by the calculator."""
@@ -620,17 +592,17 @@ class RTACalculator(ConductivityCalculatorBase):
     @property
     def number_of_ignored_phonon_modes(self) -> NDArray[np.int64] | None:
         """Return count of ignored modes, shape (num_sigma, num_temp)."""
-        return self._num_ignored_phonon_modes
+        pass
 
     @property
     def kappa(self) -> NDArray[np.double] | None:
         """Return kappa tensor, shape (num_sigma, num_temp, 6)."""
-        return self._kappa_solver.kappa
+        pass
 
     @property
     def mode_kappa(self) -> NDArray[np.double]:
         """Return mode kappa, shape (num_sigma, num_temp, num_gp, num_band0, 6)."""
-        return self._kappa_solver.mode_kappa
+        pass
 
     def set_averaged_pp_interaction(self, ave_pp: NDArray[np.double]) -> None:
         """Set averaged ph-ph interaction from outside."""
@@ -680,45 +652,6 @@ class RTACalculator(ConductivityCalculatorBase):
     # Abstract method implementations
     # ------------------------------------------------------------------
 
-    def _allocate_values(self) -> None:
-        assert self._kappa_settings.temperatures is not None
-        num_sigma = len(self._kappa_settings.sigmas)
-        num_temp = len(self._kappa_settings.temperatures)
-        num_gp = len(self._kappa_settings.grid_points)
-        num_band0 = len(self._kappa_settings.band_indices)
-        num_band = self._frequencies.shape[1]
-
-        self._gamma = np.zeros(
-            (num_sigma, num_temp, num_gp, num_band0), order="C", dtype="double"
-        )
-        self._gv = np.zeros((num_gp, num_band0, 3), order="C", dtype="double")
-        if self._velocity_solver.produces_gv_by_gv:
-            self._gv_by_gv = np.zeros((num_gp, num_band0, 6), order="C", dtype="double")
-        self._cv = np.zeros((num_temp, num_gp, num_band0), order="C", dtype="double")
-        if not self._read_gamma:
-            if self._is_N_U or self._is_gamma_detail:
-                shape = (num_sigma, num_temp, num_gp, num_band0)
-                self._gamma_N = np.zeros(shape, order="C", dtype="double")
-                self._gamma_U = np.zeros(shape, order="C", dtype="double")
-        if self._isotope_solver is not None:
-            self._gamma_iso = np.zeros(
-                (num_sigma, num_gp, num_band0), order="C", dtype="double"
-            )
-        if self._scattering_solver.is_full_pp:
-            self._averaged_pp_interaction = np.zeros(
-                (num_gp, num_band0), order="C", dtype="double"
-            )
-        if self._velocity_solver.produces_vm_by_vm:
-            self._vm_by_vm = np.zeros(
-                (num_gp, num_band0, num_band, 6), order="C", dtype="complex128"
-            )
-        if self._cv_solver.produces_heat_capacity_matrix:
-            self._heat_capacity_matrix = np.zeros(
-                (num_temp, num_gp, num_band0, num_band), order="C", dtype="double"
-            )
-        self._num_ignored_phonon_modes = np.zeros(
-            (num_sigma, num_temp), order="C", dtype="int64"
-        )
 
     def _compute_at_grid_point(self, i_gp: int) -> None:
         """Compute ph-ph scattering gamma at a single grid point."""
@@ -1000,51 +933,47 @@ class LBTECalculator(ConductivityCalculatorBase):
     @property
     def temperatures(self) -> NDArray[np.double]:
         """Return temperatures in Kelvin."""
-        assert self._kappa_settings.temperatures is not None
-        return self._kappa_settings.temperatures
+        pass
 
     @property
     def gamma(self) -> NDArray[np.double]:
         """Return ph-ph gamma, shape (num_sigma, num_temp, num_gp, num_band0)."""
-        assert self._gamma is not None
-        return self._gamma
+        pass
 
     @gamma.setter
     def gamma(self, value: NDArray[np.double]) -> None:
         """Set gamma (for loading from file)."""
-        self._gamma = value
+        pass
 
     @property
     def group_velocities(self) -> NDArray[np.double]:
         """Return group velocities, shape (num_gp, num_band0, 3)."""
-        assert self._gv is not None
-        return self._gv
+        pass
 
     @property
     def mode_heat_capacities(self) -> NDArray[np.double]:
         """Return mode heat capacities, shape (num_temp, num_gp, num_band0)."""
-        assert self._cv is not None
-        return self._cv
+        pass
 
     @property
     def kappa(self) -> NDArray[np.double]:
         """Return LBTE thermal conductivity, shape (num_sigma, num_temp, 6)."""
-        return self._kappa_solver.solver.kappa
+        pass
 
     @property
     def kappa_RTA(self) -> NDArray[np.double]:
         """Return RTA thermal conductivity, shape (num_sigma, num_temp, 6)."""
-        return self._kappa_solver.solver.kappa_RTA
+        pass
 
     @property
     def mode_kappa(self) -> NDArray[np.double]:
         """Return mode LBTE kappa, shape (num_sigma, num_temp, num_gp, num_band0, 6)."""
-        return self._kappa_solver.solver.mode_kappa
+        pass
 
     @property
     def mode_kappa_RTA(self) -> NDArray[np.double]:
         """Return mode RTA kappa, shape (num_sigma, num_temp, num_gp, num_band0, 6)."""
-        return self._kappa_solver.solver.mode_kappa_RTA
+        pass
 
     @property
     def collision_matrix(self) -> NDArray[np.double] | None:
@@ -1059,17 +988,17 @@ class LBTECalculator(ConductivityCalculatorBase):
     @property
     def collision_eigenvalues(self) -> NDArray[np.double] | None:
         """Return eigenvalues of collision matrix."""
-        return self._kappa_solver.solver.collision_eigenvalues
+        pass
 
     @property
     def f_vectors(self) -> NDArray[np.double] | None:
         """Return f-vectors, shape (num_gp, num_band0, 3)."""
-        return self._kappa_solver.solver.f_vectors
+        pass
 
     @property
     def mfp(self) -> NDArray[np.double] | None:
         """Return mean free path, shape (num_sigma, num_temp, num_gp, num_band0, 3)."""
-        return self._kappa_solver.solver.mfp
+        pass
 
     def get_frequencies_all(self) -> NDArray[np.double]:
         """Return phonon frequencies on the full BZ grid."""
@@ -1081,33 +1010,7 @@ class LBTECalculator(ConductivityCalculatorBase):
 
     def _allocate_values(self) -> None:
         """Allocate per-grid-point arrays."""
-        num_sigma = len(self._kappa_settings.sigmas)
-        num_temp = len(self._kappa_settings.temperatures)
-        num_gp = len(self._kappa_settings.grid_points)
-        num_band0 = len(self._kappa_settings.band_indices)
-        num_band = self._frequencies.shape[1]
-
-        self._gamma = np.zeros(
-            (num_sigma, num_temp, num_gp, num_band0), order="C", dtype="double"
-        )
-        self._gv = np.zeros((num_gp, num_band0, 3), order="C", dtype="double")
-        self._cv = np.zeros((num_temp, num_gp, num_band0), order="C", dtype="double")
-        if self._isotope_solver is not None:
-            self._gamma_iso = np.zeros(
-                (num_sigma, num_gp, num_band0), order="C", dtype="double"
-            )
-        if self._is_full_pp:
-            self._averaged_pp_interaction = np.zeros(
-                (num_gp, num_band0), order="C", dtype="double"
-            )
-        if self._velocity_solver.produces_vm_by_vm:
-            self._vm_by_vm = np.zeros(
-                (num_gp, num_band0, num_band, 6), order="C", dtype="complex128"
-            )
-        if self._cv_solver.produces_heat_capacity_matrix:
-            self._heat_capacity_matrix = np.zeros(
-                (num_temp, num_gp, num_band0, num_band), order="C", dtype="double"
-            )
+        pass
 
     def _compute_at_grid_point(self, i_gp: int) -> None:
         """Compute collision matrix row and gamma at a single grid point."""

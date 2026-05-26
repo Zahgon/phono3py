@@ -426,30 +426,10 @@ def conductivity_calculator(
 # ---------------------------------------------------------------------------
 
 
-def _std_make_velocity_solver(ctx: VariantContext) -> GroupVelocitySolver:
-    return GroupVelocitySolver(
-        ctx.interaction,
-        is_kappa_star=ctx.kappa_settings.is_kappa_star,
-        gv_delta_q=ctx.kappa_settings.gv_delta_q,
-        log_level=ctx.log_level,
-    )
 
 
-def _std_make_rta_kappa_solver(ctx: VariantContext) -> RTAKappaSolver:
-    frequencies, _, _ = ctx.interaction.get_phonons()
-    return RTAKappaSolver(
-        kappa_settings=ctx.kappa_settings,
-        frequencies=frequencies,
-        log_level=ctx.log_level,
-    )
 
 
-def _std_make_lbte_kappa_solver(ctx: VariantContext) -> LBTEKappaSolver:
-    return LBTEKappaSolver(
-        ctx.collision_matrix_kernel,
-        kappa_settings=ctx.kappa_settings,
-        log_level=ctx.log_level,
-    )
 
 
 register_variant(

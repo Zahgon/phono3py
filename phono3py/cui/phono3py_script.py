@@ -1212,25 +1212,6 @@ def _install_cli_warning_formatter() -> None:
     )
     default_showwarning = warnings.showwarning
 
-    def showwarning(message, category, filename, lineno, file=None, line=None):
-        stream = file if file is not None else sys.stderr
-        if isinstance(message, notice_classes) or (
-            isinstance(category, type) and issubclass(category, notice_classes)
-        ):
-            print("", file=stream)
-            print("WARNING:", file=stream)
-            for raw_line in str(message).splitlines():
-                if raw_line.startswith("  "):
-                    # Preserve pre-formatted indented blocks (e.g. matrix rows).
-                    print(f"  {raw_line}", file=stream)
-                elif raw_line.strip() == "":
-                    print("", file=stream)
-                else:
-                    for body in textwrap.wrap(raw_line, width=76):
-                        print(f"  {body}", file=stream)
-            print("", file=stream)
-            return
-        default_showwarning(message, category, filename, lineno, file, line)
 
     warnings.showwarning = showwarning
 

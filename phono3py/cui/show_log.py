@@ -139,32 +139,7 @@ def show_phono3py_cells(phono3py: Phono3py) -> None:
 
 def show_phono3py_force_constants_settings(settings: Phono3pySettings) -> None:
     """Show force constants settings."""
-    read_fc3 = settings.read_fc3
-    read_fc2 = settings.read_fc2
-    symmetrize_fc3r = settings.is_symmetrize_fc3_r or settings.fc_symmetry
-    symmetrize_fc2 = settings.is_symmetrize_fc2 or settings.fc_symmetry
-
-    print("-" * 29 + " Force constants " + "-" * 30)
-    if settings.fc_calculator == "alm" and not read_fc2:
-        print("Use ALM for getting fc2 (simultaneous fit to fc2 and fc3)")
-    else:
-        print(
-            "Imposing translational and index exchange symmetry to fc2: %s"
-            % symmetrize_fc2
-        )
-
-    if settings.is_isotope or settings.is_joint_dos:
-        pass
-    elif settings.fc_calculator == "alm" and not read_fc3:
-        print("Use ALM for getting fc3")
-    else:
-        print(
-            "Imposing translational and index exchange symmetry to fc3: "
-            "%s" % symmetrize_fc3r
-        )
-
-    if settings.cutoff_fc3_distance is not None:
-        print("FC3 cutoff distance: %s" % settings.cutoff_fc3_distance)
+    pass
 
 
 def show_phono3py_settings(
@@ -269,14 +244,4 @@ def show_phono3py_settings(
 
 def show_grid_points(grid_points: NDArray[np.int64]) -> None:
     """Show grid point list."""
-    text = "Grid point to be calculated: "
-    if len(grid_points) > 8:
-        for i, gp in enumerate(grid_points):
-            if i % 10 == 0:
-                text += "\n"
-                text += " "
-            text += "%d " % gp
-    else:
-        for gp in grid_points:
-            text += "%d " % gp
-    print(text)
+    pass
